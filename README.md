@@ -5,7 +5,8 @@ SRE(Site Reliability Engineering) 운영 대시보드(Operations Dashboard)로 �
 
 > 📌 **포트폴리오 & 핵심 요약 바로가기**
 > - 📄 **[포트폴리오 기술 문서 (portfolio/README.md)](./portfolio/README.md)** — 아키텍처 도해, ADR 8선, 시나리오별 흐름, 실전 트러블슈팅 7선, 자소서 STAR 카드
-> - 🖼 **[포트폴리오 발표 자료 (portfolio/IaC_Apple_Silicon_Portfolio.pptx)](./portfolio/IaC_Apple_Silicon_Portfolio.pptx)** — 14장 도해 중심 PPTX (모듈별 내부 슬라이드 링크 포함)
+> - 📑 **[포트폴리오 슬라이드 — PDF 미리보기 (GitHub 바로 보기)](./portfolio/IaC_Apple_Silicon_Portfolio.pdf)**
+> - ✍️ **[Marp 마크다운 슬라이드 원본 (portfolio/slides.md)](./portfolio/slides.md)** · **[편집용 PPTX](./portfolio/IaC_Apple_Silicon_Portfolio.pptx)**
 
 ---
 

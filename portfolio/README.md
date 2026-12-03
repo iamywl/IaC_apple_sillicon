@@ -5,7 +5,8 @@
 > Apple Silicon Mac(M4 Max · 128GB RAM) 한 대 위에 **프로덕션급 멀티클러스터 Kubernetes 환경(6개 클러스터 · 14대 VM)**을 17단계 IaC 파이프라인으로 자동 구축하고, **풀스택 SRE 운영 대시보드**로 부하 테스트·오토스케일링·eBPF 네트워크 관측·보안 실습까지 End-to-End로 검증한 프로젝트입니다.
 
 - **GitHub Repository**: https://github.com/iamywl/IaC_apple_sillicon
-- **포트폴리오 발표 자료 (PPTX)**: [IaC_Apple_Silicon_Portfolio.pptx](./IaC_Apple_Silicon_Portfolio.pptx)
+- **포트폴리오 슬라이드 (웹 바로 보기)**: [IaC_Apple_Silicon_Portfolio.pdf](./IaC_Apple_Silicon_Portfolio.pdf) · [slides.md (Marp 마크다운 원본)](./slides.md) · [IaC_Apple_Silicon_Portfolio.pptx (편집용)](./IaC_Apple_Silicon_Portfolio.pptx)
+  - *Marp 재빌드*: `marp --html portfolio/slides.md -o portfolio/IaC_Apple_Silicon_Portfolio.pdf` (또는 `--pptx` / `.html`)
 - **프로젝트 기간**: 2026.02 ~ 2026.06 (지속 고도화 · 총 **144 커밋**)
 - **핵심 규모**: **6개 K8s 클러스터** · **14대 ARM64 VM** · **36개 자동화 스크립트** · **13개 Terraform 모듈 파일** · **71개 K8s/Helm 매니페스트** · **40개 TS/React 대시보드 파일** · **791장 실측 검증 캡처**
 

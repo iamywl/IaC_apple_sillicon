@@ -3,6 +3,10 @@
 Apple Silicon Mac 한 대에서 **프로덕션급(Production-grade) 멀티클러스터(Multi-cluster) K8s(Kubernetes) 환경**을 자동으로 구축하고,
 SRE(Site Reliability Engineering) 운영 대시보드(Operations Dashboard)로 부하 테스트(Load Testing) · 오토스케일링(Auto Scaling) · 트래픽 관측(Traffic Observability) · 인프라 분석(Infrastructure Analysis)까지 수행하는 풀스택(Full-stack) 프로젝트.
 
+> 📌 **포트폴리오 & 핵심 요약 바로가기**
+> - 📄 **[포트폴리오 기술 문서 (portfolio/README.md)](./portfolio/README.md)** — 아키텍처 도해, ADR 8선, 시나리오별 흐름, 실전 트러블슈팅 7선, 자소서 STAR 카드
+> - 🖼 **[포트폴리오 발표 자료 (portfolio/IaC_Apple_Silicon_Portfolio.pptx)](./portfolio/IaC_Apple_Silicon_Portfolio.pptx)** — 14장 도해 중심 PPTX (모듈별 내부 슬라이드 링크 포함)
+
 ---
 
 ## 목차(Table of Contents)

@@ -8,32 +8,32 @@ style: |
     font-family: 'Apple SD Gothic Neo', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
     background: #F8FAFC;
     color: #0F172A;
-    padding: 32px 44px;
-    font-size: 16px;
-    line-height: 1.4;
+    padding: 36px 48px;
+    font-size: 17px;
+    line-height: 1.45;
   }
   section.hero {
     background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
     color: #F8FAFC;
   }
-  section.hero h1 { color: #FFFFFF; font-size: 38px; margin-bottom: 10px; }
-  section.hero h2 { color: #93C5FD; font-size: 19px; font-weight: 500; border: none; }
+  section.hero h1 { color: #FFFFFF; font-size: 42px; margin-bottom: 10px; }
+  section.hero h2 { color: #93C5FD; font-size: 20px; font-weight: 500; border: none; }
   section.hero a { color: #60A5FA; }
-  h1 { color: #0F172A; font-size: 26px; margin: 0 0 6px 0; }
-  h2 { color: #1E3A8A; font-size: 23px; border-bottom: 2px solid #2563EB; padding-bottom: 5px; margin: 0 0 12px 0; }
-  h3 { color: #0F172A; font-size: 16px; margin: 5px 0; }
+  h1 { color: #0F172A; font-size: 28px; margin: 0 0 6px 0; }
+  h2 { color: #1E3A8A; font-size: 24px; border-bottom: 2px solid #2563EB; padding-bottom: 6px; margin: 0 0 14px 0; }
+  h3 { color: #0F172A; font-size: 17px; margin: 6px 0; }
   .tag {
     display: inline-block; background: #DBEAFE; color: #1D4ED8;
-    font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
+    font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
   }
   .hero .tag { background: #1D4ED8; color: #FFFFFF; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 11px; }
-  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
-  .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
   .card {
     background: #FFFFFF; border: 1px solid #CBD5E1; border-top: 4px solid #2563EB;
-    border-radius: 10px; padding: 10px 12px; font-size: 13.5px;
+    border-radius: 10px; padding: 12px 14px; font-size: 14px;
   }
   .card.teal { border-top-color: #0D9488; }
   .card.indigo { border-top-color: #4F46E5; }
@@ -42,91 +42,85 @@ style: |
   .card.green { border-top-color: #059669; }
   .card.purple { border-top-color: #7C3AED; }
   .hero .card { background: rgba(30,41,59,0.85); border-color: #334155; color: #E2E8F0; }
-  .kpi-num { font-size: 22px; font-weight: 800; color: #60A5FA; line-height: 1.1; }
-  .kpi-lbl { font-size: 11.5px; color: #CBD5E1; margin-top: 4px; }
+  .kpi-num { font-size: 24px; font-weight: 800; color: #60A5FA; line-height: 1.1; }
+  .kpi-lbl { font-size: 12px; color: #CBD5E1; margin-top: 4px; }
   .flow {
-    display: flex; align-items: stretch; justify-content: space-between; gap: 5px; margin: 8px 0;
+    display: flex; align-items: stretch; justify-content: space-between; gap: 6px; margin: 10px 0;
   }
   .step {
     flex: 1; background: #FFFFFF; border: 1.5px solid #2563EB; border-radius: 8px;
-    padding: 8px 7px; text-align: center; font-size: 12.5px;
+    padding: 10px 8px; text-align: center; font-size: 13px;
   }
   .step.dark { background: #0F172A; color: #FFFFFF; border-color: #3B82F6; }
   .step.red { background: #FEF2F2; border-color: #DC2626; }
   .step.green { background: #ECFDF5; border-color: #059669; }
   .step.teal { background: #F0FDFA; border-color: #0D9488; }
   .step.amber { background: #FFFBEB; border-color: #D97706; }
-  .step.purple { background: #F5F3FF; border-color: #7C3AED; }
-  .arr { display: flex; align-items: center; font-size: 18px; font-weight: 800; color: #2563EB; }
+  .arr { display: flex; align-items: center; font-size: 20px; font-weight: 800; color: #2563EB; }
   .pill {
-    display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
+    display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;
     background: #EFF6FF; color: #1D4ED8; margin: 2px;
   }
   .pill.green { background: #ECFDF5; color: #059669; }
   .pill.red { background: #FEF2F2; color: #DC2626; }
   .pill.amber { background: #FFFBEB; color: #B45309; }
-  .pill.purple { background: #F5F3FF; color: #7C3AED; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th { background: #0F172A; color: #FFFFFF; padding: 6px 8px; text-align: left; }
-  td { background: #FFFFFF; border: 1px solid #CBD5E1; padding: 5px 8px; vertical-align: top; }
-  table.compact { font-size: 10.8px; line-height: 1.18; }
-  table.compact th, table.compact td { padding: 3px 5px; text-align: center; }
-  table.compact td:first-child, table.compact th:first-child { text-align: left; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { background: #0F172A; color: #FFFFFF; padding: 7px 9px; text-align: left; }
+  td { background: #FFFFFF; border: 1px solid #CBD5E1; padding: 6px 9px; vertical-align: top; }
   footer { font-size: 11px; color: #64748B; }
 ---
 
 <!-- _class: hero -->
 <!-- _paginate: false -->
 
-<div class="tag">INFRASTRUCTURE · DEVSECOPS · WEB/WAS MIDDLEWARE PORTFOLIO</div>
+<div class="tag">INFRASTRUCTURE · DEVOPS · SRE PORTFOLIO</div>
 
-# Cloud-Native Infra · DevSecOps ·<br>WEB/WAS Middleware 통합 포트폴리오
+# Tart Multi-Cluster Kubernetes Infrastructure
 
-## Apple Silicon 멀티클러스터 K8s IaC(<code>IaC_apple_sillicon</code>) 위에<br>멀티클러스터 DevSecOps(<code>devsecops</code>)와 WEB/WAS 이중화·Scouter APM(<code>Middleware_Hello</code>)을 통합 검증
+## Apple Silicon Mac 1대 위에 6개 K8s 클러스터 · 14대 VM을 코드로 구축하고<br>eBPF Zero-Trust · Istio 메시 · 풀스택 SRE 대시보드까지 실측 검증한 프로젝트
 
-<div class="grid5" style="margin-top: 22px;">
-  <div class="card"><div class="kpi-num">3 Projects</div><div class="kpi-lbl">IaC · SecOps · M/W 통합</div></div>
-  <div class="card teal"><div class="kpi-num">6 Clusters</div><div class="kpi-lbl">14 ARM64 VMs · 17단계</div></div>
+<div class="grid5" style="margin-top: 28px;">
+  <div class="card"><div class="kpi-num">6 Clusters</div><div class="kpi-lbl">14 ARM64 VMs</div></div>
+  <div class="card teal"><div class="kpi-num">17-Phase</div><div class="kpi-lbl">원클릭 IaC 파이프라인</div></div>
   <div class="card indigo"><div class="kpi-num">67% 단축</div><div class="kpi-lbl">골든 이미지 45→15분</div></div>
-  <div class="card green"><div class="kpi-num">26/26 PASS</div><div class="kpi-lbl">M/W 이중화 · Scouter APM</div></div>
+  <div class="card green"><div class="kpi-num">&lt; 10ms</div><div class="kpi-lbl">SRE 캐시 API 응답</div></div>
   <div class="card amber"><div class="kpi-num">791장</div><div class="kpi-lbl">CNCF 5종 실측 캡처</div></div>
 </div>
 
-<div style="margin-top: 26px; font-size: 14.5px; color: #CBD5E1;">
-🔗 <b>GitHub</b>: <a href="https://github.com/iamywl/IaC_apple_sillicon">IaC_apple_sillicon</a> · <a href="https://github.com/iamywl/devsecops">devsecops</a> · <a href="https://github.com/iamywl/Middleware_Hello">Middleware_Hello</a> &nbsp;|&nbsp;
-✉ <code>yoonwoodev@kakao.com</code>
+<div style="margin-top: 34px; font-size: 15px; color: #CBD5E1;">
+🔗 <b>GitHub</b>: <a href="https://github.com/iamywl/IaC_apple_sillicon">https://github.com/iamywl/IaC_apple_sillicon</a> &nbsp;|&nbsp;
+✉ <b>Contact</b>: yoonwoodev@kakao.com &nbsp;|&nbsp; <b>Period</b>: 2026.02 ~ 2026.06 (144 Commits)
 </div>
 
 ---
 
 <div class="tag">01 · PROFILE & PHILOSOPHY</div>
 
-## 개발자 철학 · 이력 · 통합 스킬스택
+## 개발자 철학 · 이력 · 핵심 스킬스택
 
 > **"재현 불가능한 인프라는 기술 부채다 — 코드로 검증하고, 관측으로 증명한다."**
 
-<div class="grid3" style="margin-bottom: 10px;">
-  <div class="card"><b>1. Everything as Code</b><br>SSoT 하나로 VM 14대·클러스터 6개·SecOps·M/W까지 완전 재현</div>
-  <div class="card teal"><b>2. Observability-First</b><br>Hubble L7·PromQL·Scouter XLog/JVM 힙 실측 기반 원인 규명</div>
-  <div class="card indigo"><b>3. Separation of Concerns</b><br>관제↔서비스 · 수집↔조회 · 호스트제어↔VM런타임 철저 분리</div>
+<div class="grid3" style="margin-bottom: 12px;">
+  <div class="card"><b>1. Everything as Code</b><br>SSoT(<code>clusters.json</code>) 하나로 14 VM·6 클러스터 완전 재현</div>
+  <div class="card teal"><b>2. Observability-First</b><br>추측 금지 · Hubble/PromQL/실측 캡처로 근본 원인 특정</div>
+  <div class="card indigo"><b>3. Separation of Concerns</b><br>관제↔워크로드 · 수집↔조회 · 선언형↔명령형 철저한 분리</div>
 </div>
 
 <div class="grid2">
   <div class="card">
-    <h3>📌 프로젝트 이력 및 연구 활동</h3>
-    • <b>① IaC_apple_sillicon</b> (26.02~06): 6 클러스터·14 VM IaC & SRE 대시보드 (144 커밋)<br>
-    • <b>② devsecops</b>: Terraform K8s·Ansible·Vault·Trivy Operator·Gatekeeper 통합<br>
-    • <b>③ Middleware_Hello</b>: Nginx SSL/RR·Tomcat×2·MySQL·Scouter APM (26/26 PASS)<br>
-    • <b>CNCF 5종 실측 랩</b>: KCNA·KCSA·CKA·CKAD·CKS (110문서·791캡처·156 도구문서)<br>
+    <h3>📌 이력 및 연구 활동</h3>
+    • <b>2026.02~06</b>: Tart Multi-Cluster K8s IaC & SRE Dashboard 단독 구축 (144 커밋)<br>
+    • <b>2026.03~06</b>: CNCF 5종(KCNA·KCSA·CKA·CKAD·CKS) 실측 랩 (110문서·791캡처)<br>
+    • <b>2026.03~04</b>: 21개 클라우드 네이티브 오픈소스 심화 문서화 (156문서)<br>
     • <b>Contact</b>: <a href="https://github.com/iamywl">github.com/iamywl</a> · <code>yoonwoodev@kakao.com</code>
   </div>
   <div class="card teal">
-    <h3>🛠 통합 기술 스택</h3>
-    <span class="pill">Tart VM</span><span class="pill">Terraform</span><span class="pill">Ansible</span><span class="pill">Kustomize</span><span class="pill">Bash IaC</span><br>
-    <span class="pill green">kubeadm v1.31</span><span class="pill green">Cilium eBPF</span><span class="pill green">Hubble</span><span class="pill green">Istio mTLS</span><br>
-    <span class="pill purple">Vault</span><span class="pill purple">Trivy Operator</span><span class="pill purple">OPA Gatekeeper</span><span class="pill purple">Kyverno·Falco</span><br>
-    <span class="pill amber">Nginx 1.24 (SSL/RR)</span><span class="pill amber">Tomcat 10 (×2)</span><span class="pill amber">Scouter APM</span><span class="pill amber">MySQL 8</span><br>
-    <span class="pill">Prometheus·Grafana·Loki</span><span class="pill">Keycloak OIDC</span><span class="pill">k6</span><span class="pill green">React 19·Express</span>
+    <h3>🛠 핵심 스킬스택</h3>
+    <span class="pill">Tart VM</span><span class="pill">Terraform</span><span class="pill">Bash IaC</span><span class="pill">kubeadm v1.31</span><br>
+    <span class="pill green">Cilium eBPF</span><span class="pill green">Hubble</span><span class="pill green">Istio mTLS</span><span class="pill green">Zero-Trust L7</span><br>
+    <span class="pill amber">Prometheus</span><span class="pill amber">Grafana</span><span class="pill amber">Loki</span><span class="pill amber">k6</span><br>
+    <span class="pill">Jenkins CI</span><span class="pill">ArgoCD GitOps</span><span class="pill">Harbor</span><span class="pill">Kyverno·Falco·gVisor</span><br>
+    <span class="pill green">React 19</span><span class="pill green">TypeScript</span><span class="pill green">Express</span><span class="pill green">SSH Pool</span>
   </div>
 </div>
 
@@ -134,44 +128,44 @@ style: |
 
 <div class="tag">02 · PROJECT SUMMARY</div>
 
-## 3대 프로젝트 서머리 & 슬라이드 빠른 탐색
-
-<div class="grid3" style="margin-bottom: 10px;">
-  <div class="card"><b>Project ① · IaC_apple_sillicon</b><br>6 클러스터 · 14 VM · 17단계 IaC + SRE 대시보드(&lt;10ms)<br><a href="https://github.com/iamywl/IaC_apple_sillicon">GitHub ↗</a> · <a href="#4">Slide 4~10</a></div>
-  <div class="card purple"><b>Project ② · devsecops</b><br>4 클러스터 위 Terraform·Ansible·Vault·Trivy Op·Gatekeeper<br><a href="https://github.com/iamywl/devsecops">GitHub ↗</a> · <a href="#11">Slide 11</a></div>
-  <div class="card amber"><b>Project ③ · Middleware_Hello</b><br>Nginx SSL/RR → Tomcat×2 → MySQL + Scouter APM · Keycloak<br><a href="https://github.com/iamywl/Middleware_Hello">GitHub ↗</a> · <a href="#12">Slide 12</a></div>
-</div>
+## 프로젝트 서머리 & 모듈별 바로가기
 
 <div class="grid3">
-  <div class="card teal"><b>① 아키텍처 & 8대 ADR</b><br>6 클러스터 분리 · 왜 Tart/kubeadm/Cilium인가<br><a href="#4">→ Slide 4</a> · <a href="#5">Slide 5</a> · <a href="#6">Slide 6</a></div>
-  <div class="card"><b>② IaC & IP Drift · Zero-Trust</b><br>17단계 구축 · DHCP 복구 · Cilium L7 + Istio<br><a href="#7">→ Slide 7</a> · <a href="#8">Slide 8</a></div>
-  <div class="card green"><b>③ SRE 대시보드 & CI/CD</b><br>k6 HPA 연쇄 스케일링 · Jenkins 7단계 · ArgoCD<br><a href="#9">→ Slide 9</a> · <a href="#10">Slide 10</a></div>
-  <div class="card red"><b>④ 트러블슈팅 ① (인프라/CNI)</b><br>IP Drift 4중 붕괴 · Cilium 순환 · CKS DNS/GPG<br><a href="#13">→ Slide 13</a></div>
-  <div class="card red"><b>⑤ 트러블슈팅 ② (복합/런타임)</b><br>Keycloak 3중 장애 · Grafana · gVisor v3<br><a href="#14">→ Slide 14</a></div>
-  <div class="card indigo"><b>⑥ 배운 원칙 · 확장 로드맵</b><br>5대 분리 원칙 · 서비스 규모 확장 4단계 로드맵<br><a href="#15">→ Slide 15</a> · <a href="#16">Slide 16</a></div>
+  <div class="card"><b>① 멀티클러스터 IaC 파이프라인</b><br>6 클러스터 · 14 VM · 17단계 자동화<br>Terraform 3모듈 + 골든 이미지(67%↓)<br><a href="#4">→ Slide 4</a> · <a href="#7">Slide 7</a></div>
+  <div class="card indigo"><b>② 아키텍처 결정 & 트레이드오프</b><br>8대 ADR 의사결정 근거<br>AWS/Ansible 대신 로컬 스택을 택한 이유<br><a href="#5">→ Slide 5</a> · <a href="#6">Slide 6</a></div>
+  <div class="card teal"><b>③ Zero-Trust L7 & Istio 메시</b><br>Cilium eBPF(kube-proxy 대체)<br>GET 필터 · STRICT mTLS · 카나리 80/20<br><a href="#8">→ Slide 8</a></div>
+  <div class="card green"><b>④ 풀스택 SRE 대시보드 & k6</b><br>SSH Pool + 4수집기 + &lt;10ms 캐시<br>16개 부하 시나리오 → HPA 연쇄 확장<br><a href="#9">→ Slide 9</a></div>
+  <div class="card purple"><b>⑤ Jenkins 7단계 CI & ArgoCD</b><br>K8s 동적 빌드 Pod · 보안 스캔<br>Auto-Sync · Self-Heal · Harbor · Sealed<br><a href="#10">→ Slide 10</a></div>
+  <div class="card red"><b>⑥ 실전 트러블슈팅 7선 & CNCF 랩</b><br>IP Drift · Cilium 순환 · Keycloak 3중장애<br>Grafana · gVisor v3 · 791장 실측 캡처<br><a href="#11">→ Slide 11</a> · <a href="#12">Slide 12</a></div>
+</div>
+
+<div class="grid3" style="margin-top: 12px;">
+  <div class="step teal"><b>🏆 가장 큰 규모</b><br>단일 Mac(128GB) 위 6 클러스터·14 VM·71 매니페스트·40 TS/React·144 커밋</div>
+  <div class="step"><b>🔬 주요 연구 분야</b><br>IaC 재현성 · eBPF 네트워킹 · Zero-Trust 보안 · HPA 정량 성능 공학</div>
+  <div class="step dark"><b>🔗 GitHub & 문서</b><br><a href="https://github.com/iamywl/IaC_apple_sillicon" style="color:#93C5FD;">iamywl/IaC_apple_sillicon</a><br>36 스크립트 · 13 TF · 110 K8s문서</div>
 </div>
 
 ---
 
-<div class="tag">03 · PROJECT ① ARCHITECTURE</div>
+<div class="tag">03 · SYSTEM ARCHITECTURE</div>
 
-## Project ① 전체 멀티클러스터 아키텍처 (6 Clusters · 14 VMs)
+## 전체 멀티클러스터 아키텍처 도해 (6 Clusters · 14 VMs)
 
-<div style="border: 2px solid #0F172A; border-radius: 12px; padding: 11px; background: #FFFFFF;">
-  <div style="display:flex; justify-content:space-between; margin-bottom:7px;">
+<div style="border: 2px solid #0F172A; border-radius: 12px; padding: 12px; background: #FFFFFF;">
+  <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
     <span class="pill" style="background:#0F172A; color:#FFF;">Apple Silicon MacBook Pro (M4 Max · 16 Core · 128GB RAM · Hypervisor.framework)</span>
     <span class="pill green">softnet L3 VM↔VM 통신 · ARM64 Native</span>
   </div>
   <div class="grid3">
-    <div class="card"><b>platform (관제 · 3 VM · 7C/24G)</b><br><small>10.10/16 · Svc 10.96/16</small><br>• worker1: Prometheus·Grafana·Loki·Alert<br>• worker2: Jenkins·ArgoCD·Harbor·Vault</div>
-    <div class="card teal"><b>dev (개발/실험 · 2 VM · 4C/12G)</b><br><small>10.20/16 · Svc 10.97/16</small><br>• Istio mTLS · Cilium L7 · HPA/PDB · Trivy<br>• nginx·httpbin·redis·pg·mq·keycloak</div>
+    <div class="card"><b>platform (관제 · 3 VM · 7C/24G)</b><br><small>10.10/16 · Svc 10.96/16</small><br>• worker1: Prometheus·Grafana·Loki·Alert<br>• worker2: Jenkins·ArgoCD·Harbor·Velero</div>
+    <div class="card teal"><b>dev (개발/실험 · 2 VM · 4C/12G)</b><br><small>10.20/16 · Svc 10.97/16</small><br>• Istio mTLS · Cilium L7 · HPA/PDB<br>• nginx·httpbin·redis·pg·mq·keycloak</div>
     <div class="card indigo"><b>staging (사전검증 · 2 VM · 4C/12G)</b><br><small>10.30/16 · Svc 10.98/16</small><br>• metrics-server · ResourceQuota<br>• prod 배포 전 최종 검증</div>
-    <div class="card green"><b>prod (운영 HA · 3 VM · 6C/20G)</b><br><small>10.40/16 · Svc 10.99/16</small><br>• worker1/2 이중화 고가용성<br>• Gatekeeper · SealedSecrets · Velero · Harbor</div>
+    <div class="card green"><b>prod (운영 HA · 3 VM · 6C/20G)</b><br><small>10.40/16 · Svc 10.99/16</small><br>• worker1/2 이중화 고가용성<br>• Cilium eBPF · PDB · etcd DR</div>
     <div class="card purple"><b>cks (보안 실기 · 2 VM · 4C/12G)</b><br><small>10.50/16 · Svc 10.100/16</small><br>• containerd 2.2.1(v3) · gVisor(runsc)<br>• Kyverno · Trivy · etcd 암호화</div>
     <div class="card amber"><b>seclab (런타임 보안 · 2 VM · 4C/12G)</b><br><small>10.60/16 · Svc 10.101/16</small><br>• Falco 커스텀 룰 침입 탐지<br>• Istio 1.24.2 STRICT mTLS 실측</div>
   </div>
-  <div class="flow" style="margin-top:8px; margin-bottom:0;">
-    <div class="step dark"><b>⚙ Host IaC & SecOps Control</b><br>clusters.json(SSoT) → Bash 17단계 + Terraform + Ansible + IP Drift 복구</div>
+  <div class="flow" style="margin-top:10px; margin-bottom:0;">
+    <div class="step dark"><b>⚙ Host IaC & Day-2 Control</b><br>clusters.json(SSoT) → Bash 17단계 + Terraform 3모듈 + fix-cluster-ip-drift.sh</div>
     <div class="arr">⇄</div>
     <div class="step dark"><b>📊 SRE Operations Dashboard (React 19 + Express)</b><br>SSH Pool + 4 Collectors(5~30s) + Cache-Aside(&lt;10ms) + k6 16 Scenarios</div>
   </div>
@@ -187,7 +181,7 @@ style: |
   <div class="card"><b>ADR-1 · Tart VM</b><br><span class="pill red">대안: Docker/VBox</span><br>Apple Hypervisor 네이티브 ARM64 + CLI 자동화</div>
   <div class="card teal"><b>ADR-2 · 4+2 분리</b><br><span class="pill red">대안: 단일 NS 분리</span><br>관제·서비스·보안 물리 격리 & 장애 전파 차단</div>
   <div class="card indigo"><b>ADR-3 · kubeadm</b><br><span class="pill red">대안: k3s/kind</span><br>PKI·Static Pod·etcd 직접 제어 + kube-proxy 제거</div>
-  <div class="card purple"><b>ADR-4 · IaC 계층화</b><br><span class="pill red">대안: 단일 도구</span><br>Bash(VM/복구)+TF(클러스터/K8s)+Ansible(SecOps)</div>
+  <div class="card purple"><b>ADR-4 · Bash+TF</b><br><span class="pill red">대안: 단일 도구</span><br>TF 상태/의존성 + Bash 디버깅·Day-2 운영</div>
   <div class="card teal"><b>ADR-5 · Cilium eBPF</b><br><span class="pill red">대안: iptables O(n)</span><br>eBPF O(1) + L7 HTTP 필터 + Hubble 단일 통합</div>
   <div class="card"><b>ADR-6 · softnet</b><br><span class="pill red">대안: NAT/Bridged</span><br>VM↔VM L3 직접 통신 확보(IP 변동은 스크립트 복구)</div>
   <div class="card green"><b>ADR-7 · Golden Image</b><br><span class="pill red">대안: 10대 개별설치</span><br><code>k8s-golden</code> 사전 베이킹 → 45분→15분(67%↓)</div>
@@ -202,16 +196,16 @@ style: |
 
 <div class="grid2">
   <div>
-    <h3>📐 Top-Down 7계층 통합 스택</h3>
+    <h3>📐 Top-Down 7계층 스택</h3>
     <table>
       <tr><th>계층</th><th>기술 스택 & 역할</th></tr>
-      <tr><td><b>L7 UI/Test</b></td><td>React 19 · Express · k6(16시나리오) · stress-ng</td></tr>
-      <tr><td><b>L6 CI/CD</b></td><td>Jenkins · ArgoCD · Harbor · Helm v3 · <b>Kustomize</b></td></tr>
-      <tr><td><b>L5 Observe</b></td><td>Prometheus · Grafana · Loki · Hubble · <b>Scouter APM</b></td></tr>
-      <tr><td><b>L4 Sec/Mesh</b></td><td>Istio · Cilium L7 · <b>Vault</b> · <b>Trivy Op</b> · Gatekeeper · <b>OpenSSL CA</b></td></tr>
-      <tr><td><b>L3 Orch/MW</b></td><td>K8s v1.31 · HPA/PDB · <b>Nginx 1.24 · Tomcat 10(×2) · MySQL</b></td></tr>
-      <tr><td><b>L2 CNI/RT</b></td><td>Cilium eBPF(kube-proxy 대체) · containerd 2.x · gVisor</td></tr>
-      <tr><td><b>L1 IaC/VM</b></td><td>Tart VM(14대) · Terraform · <b>Ansible</b> · Bash(36개)</td></tr>
+      <tr><td><b>L7 UI/Test</b></td><td>React 19 · Express · Recharts · k6(16시나리오) · stress-ng</td></tr>
+      <tr><td><b>L6 CI/CD</b></td><td>Jenkins(7단계 K8s Agent) · ArgoCD · Harbor · Helm v3</td></tr>
+      <tr><td><b>L5 Observe</b></td><td>Prometheus · Grafana · Loki · AlertManager(8규칙) · Hubble</td></tr>
+      <tr><td><b>L4 Sec/Mesh</b></td><td>Istio(mTLS/Canary/CB) · Cilium L7 · Kyverno · Falco · Keycloak</td></tr>
+      <tr><td><b>L3 Orch</b></td><td>Kubernetes v1.31(kubeadm) · HPA/PDB · Quota · etcd/Velero</td></tr>
+      <tr><td><b>L2 CNI/RT</b></td><td>Cilium eBPF(kube-proxy 대체) · containerd 2.x · gVisor(runsc)</td></tr>
+      <tr><td><b>L1 IaC/VM</b></td><td>Tart VM(14대) · Terraform(3모듈) · Bash(36개) · SSoT</td></tr>
     </table>
   </div>
   <div>
@@ -219,10 +213,10 @@ style: |
     <table>
       <tr><th>대안 → 선택</th><th>현실 제약 & 얻은 가치</th></tr>
       <tr><td><b>AWS EKS</b><br>→ Tart + kubeadm</td><td>6클러스터 상시 과금(월 수백만원) 제약 → <b>비용 0원</b> 무제한 파괴/재구축 + Control Plane 내부 체득</td></tr>
-      <tr><td><b>Jennifer (상용)</b><br>→ Scouter APM</td><td>상용 라이선스 제약 → 동일 <code>-javaagent</code> 계열 오픈소스로 TPS·XLog·JVM Heap/GC 완전 재현</td></tr>
+      <tr><td><b>Ansible</b><br>→ Bash 라이브러리</td><td>동적 DHCP 14 VM에서 인벤토리 오버헤드 제거 <i>(※ 100대+ 확장 시 Ansible 전환 인지)</i></td></tr>
       <tr><td><b>Datadog</b><br>→ Prom+Loki+자체UI</td><td>SaaS 비용 제약 → 오픈소스 통합 충돌(BUG-008) 해결 & Cache-Aside 대시보드 직접 구현</td></tr>
       <tr><td><b>MetalLB</b><br>→ NodePort+복구</td><td>softnet L2 BGP 제약 → 재부팅 IP 변경 시 인증서·정적파드·CNI 자동 복구 직접 설계</td></tr>
-      <tr><td><b>단일 IaC 도구</b><br>→ Bash+TF+Ansible</td><td>VM 부트스트랩은 Bash+TF, K8s 위 보안 도구(<code>devsecops</code>)는 TF+Ansible(<code>--tags</code>)로 역할 확장</td></tr>
+      <tr><td><b>Vault HA</b><br>→ Sealed Secrets</td><td>128GB 메모리 예산 최적화 → GitOps 친화적 경량 암호화로 평문 시크릿 커밋 차단</td></tr>
     </table>
   </div>
 </div>
@@ -267,7 +261,7 @@ style: |
 
 ## 시나리오 C 도해: Zero-Trust L7 + Istio mTLS + 카나리 + 서킷브레이커
 
-<div class="flow" style="margin-top: 14px;">
+<div class="flow" style="margin-top: 16px;">
   <div class="step dark"><b>Client / k6</b><br>HTTP 요청<br>(NodePort)</div>
   <div class="arr">▶</div>
   <div class="step"><b>nginx-web</b><br>Frontend Proxy<br>HPA 3→10 · PDB</div>
@@ -293,7 +287,7 @@ style: |
   </div>
 </div>
 
-<div class="step dark" style="margin-top: 16px; text-align:left; padding: 12px 16px;">
+<div class="step dark" style="margin-top: 18px; text-align:left; padding: 14px 18px;">
   <b>👁 Hubble eBPF 실시간 네트워크 관측성 & Zero-Trust 검증</b><br>
   • <code>default-deny-all</code> 기반 <b>10개 화이트리스트(Ingress + Egress 양방향)</b>로 최소 권한 통신 강제<br>
   • 모든 <code>FORWARDED / DROPPED</code> 패킷을 Hubble이 10초 주기로 수집 → <b>SRE Dashboard Traffic SVG 토폴로지 맵</b>에 실시간 시각화
@@ -308,23 +302,23 @@ style: |
 <div class="grid2">
   <div class="card">
     <h3>📈 시나리오 D: k6 → HPA → PDB → 정량 분석</h3>
-    <div class="step amber" style="margin:5px 0;"><b>1. k6 부하 주입</b> (16 시나리오 · 10~200 VU · Cascade)</div>
+    <div class="step amber" style="margin:6px 0;"><b>1. k6 부하 주입</b> (16 시나리오 · 10~200 VU · Cascade)</div>
     <div style="text-align:center; color:#2563EB; font-weight:800;">▼</div>
-    <div class="step teal" style="margin:5px 0;"><b>2. metrics-server</b> (15초 주기 CPU/MEM 수집)</div>
+    <div class="step teal" style="margin:6px 0;"><b>2. metrics-server</b> (15초 주기 CPU/MEM 수집)</div>
     <div style="text-align:center; color:#2563EB; font-weight:800;">▼</div>
-    <div class="step" style="margin:5px 0;"><b>3. HPA 자동 확장 (CPU 50%)</b><br>nginx 3→10 · httpbin 2→6 · redis/pg 1→4 · mq 1→3</div>
+    <div class="step" style="margin:6px 0;"><b>3. HPA 자동 확장 (CPU 50%)</b><br>nginx 3→10 · httpbin 2→6 · redis/pg 1→4 · mq 1→3</div>
     <div style="text-align:center; color:#2563EB; font-weight:800;">▼</div>
-    <div class="step green" style="margin:5px 0;"><b>4. PDB 보호 & LoadAnalysisPage</b><br>스케일업 지연 · p95/p99 · Pod당 RPS 정량 분석</div>
+    <div class="step green" style="margin:6px 0;"><b>4. PDB 보호 & LoadAnalysisPage</b><br>스케일업 지연 · p95/p99 · Pod당 RPS 정량 분석</div>
   </div>
   <div class="card teal">
     <h3>⚡ 시나리오 F: 수집(Write)↔조회(Read) 분리</h3>
-    <div class="step dark" style="margin:5px 0;"><b>10~14 Tart VMs ⇄ SSH Connection Pool</b> (상시 연결)</div>
+    <div class="step dark" style="margin:6px 0;"><b>10~14 Tart VMs ⇄ SSH Connection Pool</b> (상시 연결)</div>
     <div style="text-align:center; color:#0D9488; font-weight:800;">▼</div>
-    <div class="step teal" style="margin:5px 0;"><b>4개 비동기 수집기 (Promise.allSettled 부분장애 격리)</b><br>Main(5s) · Scaling(5s/360pt) · Traffic(10s) · Services(30s)</div>
+    <div class="step teal" style="margin:6px 0;"><b>4개 비동기 수집기 (Promise.allSettled 부분장애 격리)</b><br>Main(5s) · Scaling(5s/360pt) · Traffic(10s) · Services(30s)</div>
     <div style="text-align:center; color:#0D9488; font-weight:800;">▼</div>
-    <div class="step" style="margin:5px 0;"><b>In-Memory Cache → Express REST API (11+)</b><br>실시간 SSH 제거 → <b>&lt; 10ms 즉시 응답</b></div>
+    <div class="step" style="margin:6px 0;"><b>In-Memory Cache → Express REST API (11+)</b><br>실시간 SSH 제거 → <b>&lt; 10ms 즉시 응답</b></div>
     <div style="text-align:center; color:#0D9488; font-weight:800;">▼</div>
-    <div class="step green" style="margin:5px 0;"><b>React 19 UI (6 Pages)</b><br>Overview · Cluster · Testing · Traffic · Scaling · LoadAnalysis</div>
+    <div class="step green" style="margin:6px 0;"><b>React 19 UI (6 Pages)</b><br>Overview · Cluster · Testing · Traffic · Scaling · LoadAnalysis</div>
   </div>
 </div>
 
@@ -364,91 +358,7 @@ style: |
 
 ---
 
-<div class="tag">10 · PROJECT ② — DEVSECOPS HOMELAB PLATFORM</div>
-
-## Project ② `devsecops`: 실행환경 분리 & 13종 컴포넌트 보안 레이어
-
-<div class="grid2" style="grid-template-columns: 1.08fr 0.92fr; gap: 12px;">
-  <div>
-    <div class="step dark" style="text-align:left; margin-bottom:8px; padding:9px 11px;">
-      <b>🖥 macOS 호스트 (Control CLI) ──▶ kubeconfig API (No SSH) ──▶ Tart VM 10대</b><br>
-      • <b>Terraform</b>: <code>dev/stg/prod</code> 프로바이더별 NS · Quota · LimitRange · RBAC · NetPol<br>
-      • <b>Ansible</b>: <code>--tags trivy | gatekeeper | vault</code> 원격 Helm/K8s 배포<br>
-      • <b>Trivy CLI & Kustomize</b>: <code>--config/--image</code> 스캔 + <code>overlays/dev(1)·stg(2)·prod(3)</code>
-    </div>
-    <div class="card purple" style="padding:9px 11px; font-size:12.5px;">
-      <b>🛡 6대 DevSecOps 보안 레이어 & CI/CD</b><br>
-      1. <b>[스캔] Trivy Operator</b>: <code>dev/prod</code> 내 CVE 지속 감시(VulnerabilityReport)<br>
-      2. <b>[정책] OPA Gatekeeper (prod)</b>: <code>:latest</code> 금지 · 필수 라벨 · 특권 컨테이너 차단<br>
-      3. <b>[시크릿] Vault + Sealed Secrets</b>: 중앙 동적 시크릿 주입 + Git 암호화<br>
-      4. <b>[네트워크/권한/복구]</b> Cilium Zero-Trust · RBAC 최소권한 · Velero/etcd DR<br>
-      5. <b>[파이프라인]</b> <code>Lint → Test → Trivy Scan → Build → Harbor → ArgoCD Sync</code>
-    </div>
-  </div>
-  <div>
-    <table class="compact">
-      <tr><th>컴포넌트</th><th>platform</th><th>dev</th><th>stg</th><th>prod</th></tr>
-      <tr><td>Cilium eBPF + Hubble</td><td>O</td><td>O</td><td>O</td><td>O</td></tr>
-      <tr><td>Prometheus + Grafana + Loki</td><td>O</td><td>-</td><td>-</td><td>-</td></tr>
-      <tr><td>AlertManager</td><td>O</td><td>-</td><td>-</td><td>-</td></tr>
-      <tr><td>ArgoCD</td><td>O</td><td>-</td><td>-</td><td>-</td></tr>
-      <tr><td>Jenkins</td><td>O</td><td>-</td><td>-</td><td>-</td></tr>
-      <tr><td>HashiCorp Vault</td><td>O</td><td>-</td><td>-</td><td>-</td></tr>
-      <tr><td>Istio (서비스메시)</td><td>-</td><td>O</td><td>-</td><td>-</td></tr>
-      <tr><td>metrics-server + HPA</td><td>-</td><td>O</td><td>-</td><td>-</td></tr>
-      <tr><td>Trivy Operator</td><td>-</td><td>O</td><td>-</td><td>O</td></tr>
-      <tr><td>OPA Gatekeeper</td><td>-</td><td>-</td><td>-</td><td>O</td></tr>
-      <tr><td>Sealed Secrets</td><td>-</td><td>-</td><td>-</td><td>O</td></tr>
-      <tr><td>Velero (백업)</td><td>-</td><td>-</td><td>-</td><td>O</td></tr>
-      <tr><td>Harbor (레지스트리)</td><td>-</td><td>-</td><td>-</td><td>O</td></tr>
-    </table>
-  </div>
-</div>
-
----
-
-<div class="tag">11 · PROJECT ③ — LINUX WEB/WAS MIDDLEWARE & SCOUTER APM</div>
-
-## Project ③ `Middleware_Hello`: WEB/WAS 이중화 & Scouter APM
-
-<div class="flow" style="margin-bottom:10px;">
-  <div class="step dark"><b>Client</b><br>HTTPS :443<br>(OpenSSL 자체 CA)</div>
-  <div class="arr">▶</div>
-  <div class="step"><b>Nginx 1.24</b><br>SSL Termination<br>Round Robin LB</div>
-  <div class="arr">▶</div>
-  <div class="step teal" style="flex:1.4;"><b>Apache Tomcat 10 (×2 이중화)</b><br>Spring Boot 3.x + <b>Scouter -javaagent</b><br>무중단 페일오버 &amp; Active Service 수집</div>
-  <div class="arr">▶</div>
-  <div class="step amber" style="flex:1.2; text-align:left;">
-    • <b>MySQL 8.0</b> (Volume 영속)<br>
-    • <b>Scouter Server</b> (:6100 XLog)<br>
-    • <b>Keycloak 24.0</b> (OIDC SSO)<br>
-    • <b>Prom + Grafana</b> (Node/Nginx)
-  </div>
-</div>
-
-<div class="grid2">
-  <div class="card">
-    <h3>🔍 Scouter vs Jennifer (상용 APM) 비교</h3>
-    <table>
-      <tr><th>항목</th><th>Jennifer (상용)</th><th>Scouter (본 프로젝트)</th></tr>
-      <tr><td>라이선스 / 배경</td><td>유료 상용 (제니퍼소프트)</td><td>오픈소스 (제니퍼 출신 개발)</td></tr>
-      <tr><td>방식 / 지표</td><td><code>-javaagent</code> · TPS · XLog</td><td><b>동일</b> (<code>-javaagent</code> · XLog · JVM/GC)</td></tr>
-    </table>
-    <div style="margin-top:6px; font-size:12.5px;">
-      <b>검증 실적</b>: 10개 컨테이너 <code>docker-compose up -d</code> 원클릭 구동 · <b>26/26 테스트 PASS</b> · 운영 스크립트 9종
-    </div>
-  </div>
-  <div class="card red">
-    <h3>🛠 10대 장애 대응 시나리오 중 핵심 3종 실측</h3>
-    • <b>① WAS 1대 다운 페일오버</b>: Tomcat1 중단 시 Nginx가 자동 감지해 Tomcat2로 무중단 전환<br>
-    • <b>② WAS OOM &amp; G1GC 튜닝</b>: <code>jcmd/jmap</code> 힙덤프 분석 → <code>-Xmx1024m -XX:+UseG1GC</code> &amp; Heap 80% 알림<br>
-    • <b>③ HikariCP 커넥션 고갈</b>: <code>Threads_connected</code> vs Actuator 교차 진단 → 장기 쿼리 KILL &amp; 풀 튜닝
-  </div>
-</div>
-
----
-
-<div class="tag">12 · TROUBLESHOOTING (1/2)</div>
+<div class="tag">10 · TROUBLESHOOTING (1/2)</div>
 
 ## 실전 트러블슈팅 ① — 네트워크 · CNI 부트스트랩 · 프로비저닝
 
@@ -460,7 +370,7 @@ style: |
 
 ---
 
-<div class="tag">13 · TROUBLESHOOTING (2/2)</div>
+<div class="tag">11 · TROUBLESHOOTING (2/2)</div>
 
 ## 실전 트러블슈팅 ② — Keycloak 3중 복합 장애 · Grafana · gVisor v3
 
@@ -485,7 +395,7 @@ style: |
   </div>
 </div>
 
-<div class="grid2" style="margin-top: 8px;">
+<div class="grid2" style="margin-top: 10px;">
   <div class="card amber">
     <b>⑤ Grafana CrashLoopBackOff (BUG-008)</b><br>
     <span class="pill red">원인</span> <code>kube-prometheus-stack</code>과 <code>loki-stack</code> 둘 다 <code>isDefault: true</code> 프로비저닝 → 조직당 1개 제약 위반<br>
@@ -500,23 +410,20 @@ style: |
 
 ---
 
-<div class="tag">14 · LESSONS & ACQUIRED SKILLS</div>
+<div class="tag">12 · LESSONS & ACQUIRED SKILLS</div>
 
-## 5대 아키텍처 원칙 & 습득 역량 맵
+## 프로젝트를 톺아보며 체득한 4대 아키텍처 원칙 & 습득 역량
 
-<div class="grid3" style="margin-bottom:8px;">
-  <div class="card"><b>① 관제 ↔ 비즈니스 분리</b><br>모니터링·CI/CD(<code>platform</code>)와 서비스(<code>dev/prod</code>) 물리 격리</div>
-  <div class="card teal"><b>② 수집 ↔ 조회 분리</b><br>비동기 수집 + Cache-Aside로 <b>&lt;10ms</b> &amp; 부분장애 격리</div>
-  <div class="card indigo"><b>③ 호스트 제어 ↔ VM 런타임 분리</b><br>Terraform/Ansible/Trivy는 호스트에서 원격 API 호출</div>
-</div>
 <div class="grid2">
-  <div class="card purple"><b>④ Ingress ↔ Egress 양방향 Zero-Trust</b><br>Keycloak 장애에서 체득: DNS(:53) 포함 송신(Egress)까지 대칭 화이트리스트 설계 필수</div>
-  <div class="card amber"><b>⑤ 다중화 + APM/GC 가시성</b><br>Nginx RR 페일오버, HikariCP/G1GC 튜닝, Scouter <code>-javaagent</code> XLog로 WAS 병목 즉시 특정</div>
+  <div class="card"><b>원칙 1 · 관제(Platform) ↔ 비즈니스(Workload) 분리</b><br>모니터링·CI/CD가 장애 대상과 같은 클러스터에 있으면 장애 시 관측·복구 불가 → 물리적 클러스터 분리</div>
+  <div class="card teal"><b>원칙 2 · 수집(Write) ↔ 조회(Read) 분리</b><br>실시간 SSH(10~30초) 대신 백그라운드 수집 + 캐시 조회(CQRS/Cache-Aside)로 <b>&lt;10ms</b> & 부분장애 격리</div>
+  <div class="card indigo"><b>원칙 3 · 선언형(Declarative) ↔ 명령형(Imperative) 분리</b><br>상태·의존성은 Terraform/ArgoCD로, 디버깅·노드 드레인·IP Drift 복구는 Bash 스크립트로 역할 분담</div>
+  <div class="card purple"><b>원칙 4 · Ingress ↔ Egress 양방향 Zero-Trust</b><br>Keycloak 장애에서 체득: 수신(Ingress)만 열면 통신 실패. DNS(:53) 포함 송신(Egress)까지 대칭 설계 필수</div>
 </div>
 
-<div class="step dark" style="margin-top: 10px; text-align:left; padding: 10px 14px;">
-  <b>🎓 검증된 실무 역량 — CNCF 5종 실측 랩(110문서 · 791 캡처) + DevSecOps + WEB/WAS M/W(26/26 PASS)</b><br>
-  <span class="pill">KCNA·KCSA·CKA·CKAD·CKS</span> <span class="pill green">Terraform·Ansible·Kustomize</span> <span class="pill purple">Vault·Trivy·Gatekeeper</span> <span class="pill amber">Nginx·Tomcat·Scouter APM</span>
+<div class="step dark" style="margin-top: 14px; text-align:left; padding: 12px 16px;">
+  <b>🎓 CNCF 5종 실측 랩(110문서 · 791 실측 캡처) & 21개 오픈소스 심화 문서(156문서)</b><br>
+  <span class="pill">KCNA · KCSA</span> <span class="pill green">CKA · CKAD</span> <span class="pill amber">CKS (Falco·Kyverno·gVisor·Trivy)</span> <span class="pill">IaC & GitOps</span> <span class="pill green">k6 성능 튜닝</span> <span class="pill">React/Express SRE</span>
 </div>
 
 ---
@@ -524,30 +431,20 @@ style: |
 <!-- _class: hero -->
 <!-- _paginate: false -->
 
-<div class="tag">SUMMARY · SCALE-UP ROADMAP & CLOSING</div>
+<div class="tag">SUMMARY · STAR IMPACT & CLOSING</div>
 
-# 4대 STAR 성과 & 실제 서비스 규모 확장 로드맵
+# 문제를 코드로 재현하고, 관측으로 증명하는<br>DevOps / SRE 엔지니어입니다.
 
-<div class="grid4" style="margin-top: 10px; margin-bottom: 14px;">
-  <div class="card"><div class="kpi-num">67% 단축</div><b>인프라 자동화</b><br><small>14 VM 45~60분 → 15~20분(k8s-golden)</small></div>
-  <div class="card red"><div class="kpi-num" style="color:#F87171;">3중 해결</div><b>Keycloak 복합 장애</b><br><small>Egress+mTLS+v26포트 규명(11.3s)</small></div>
-  <div class="card teal"><div class="kpi-num" style="color:#5EEAD4;">&lt; 10ms</div><b>SRE 대시보드</b><br><small>SSH Pool + Cache-Aside · 16 k6</small></div>
-  <div class="card green"><div class="kpi-num" style="color:#34D399;">26/26 PASS</div><b>M/W &amp; DevSecOps</b><br><small>Nginx/Tomcat×2·Scouter·Vault·Trivy</small></div>
+<div class="grid4" style="margin-top: 24px;">
+  <div class="card"><div class="kpi-num">67% 단축</div><b>인프라 자동화</b><br><small>10~14 VM 45~60분 → 15~20분 원클릭(k8s-golden)</small></div>
+  <div class="card red"><div class="kpi-num" style="color:#F87171;">3중 해결</div><b>Keycloak 복합 장애</b><br><small>9단계 격리 → Egress+mTLS+v26포트 규명(11.3s)</small></div>
+  <div class="card teal"><div class="kpi-num" style="color:#5EEAD4;">무손실 복구</div><b>IP Drift 자동화</b><br><small>재부팅 4중 붕괴 → SAN·정적파드·CNI 자동 복구</small></div>
+  <div class="card green"><div class="kpi-num" style="color:#34D399;">&lt; 10ms</div><b>SRE 대시보드</b><br><small>SSH Pool + 4수집기 + Cache-Aside · 16 k6 검증</small></div>
 </div>
 
-<div class="flow" style="margin-bottom: 14px;">
-  <div class="step" style="background:rgba(30,41,59,0.9); color:#FFF; border-color:#3B82F6;"><b>Scale-Up Phase 1</b><br><b>실전 MSA &amp; CQRS</b><br>검색(Read/Redis)↔주문(Write)<br>Redisson 분산락 · RabbitMQ/DLQ</div>
-  <div class="arr">▶</div>
-  <div class="step" style="background:rgba(30,41,59,0.9); color:#FFF; border-color:#0D9488;"><b>Scale-Up Phase 2</b><br><b>데이터 계층 HA</b><br>CloudNativePG(자동 Failover)<br>Redis Sentinel · Quorum MQ</div>
-  <div class="arr">▶</div>
-  <div class="step" style="background:rgba(30,41,59,0.9); color:#FFF; border-color:#7C3AED;"><b>Scale-Up Phase 3</b><br><b>OTel &amp; Chaos</b><br>OpenTelemetry → Tempo<br>Chaos Mesh MTTR 정량 측정</div>
-  <div class="arr">▶</div>
-  <div class="step" style="background:rgba(30,41,59,0.9); color:#FFF; border-color:#059669;"><b>Scale-Up Phase 4</b><br><b>자동 롤백 &amp; 라이브</b><br>Argo Rollouts · ClusterMesh<br>Cloudflare Tunnel 데모 URL</div>
-</div>
-
-<div style="font-size: 14px; color: #CBD5E1;">
+<div style="margin-top: 32px; font-size: 16px; color: #E2E8F0;">
   <b>Thank You!</b> &nbsp;|&nbsp;
   📄 <a href="https://github.com/iamywl/IaC_apple_sillicon/blob/main/portfolio/README.md">portfolio/README.md</a> &nbsp;|&nbsp;
-  🔗 <a href="https://github.com/iamywl/IaC_apple_sillicon">IaC_apple_sillicon</a> · <a href="https://github.com/iamywl/devsecops">devsecops</a> · <a href="https://github.com/iamywl/Middleware_Hello">Middleware_Hello</a> &nbsp;|&nbsp;
+  🔗 <a href="https://github.com/iamywl/IaC_apple_sillicon">github.com/iamywl/IaC_apple_sillicon</a> &nbsp;|&nbsp;
   ✉ <code>yoonwoodev@kakao.com</code>
 </div>

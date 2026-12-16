@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <defs>
+    <style>
+      .f { font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Pretendard', sans-serif; }
+      .fm { font-family: 'Noto Sans Mono CJK KR', monospace; }
+      .title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .bt { font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .body { font-size: 11.5px; fill: #334155; }
+      .small { font-size: 10.5px; fill: #475569; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+
+  <!-- Main Chart Card -->
+  <rect x="20" y="16" width="1160" height="432" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="42" y="46" class="f title" fill="#1D4ED8">k6 부하 주입 → CPU 50% 돌파 → HPA 레플리카 확장 · 쿨다운 · 단계 축소 타임라인 (nginx-web 예시)</text>
+
+  <!-- Legend Bar -->
+  <rect x="42" y="60" width="840" height="30" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="60" y1="75" x2="94" y2="75" stroke="#1D4ED8" stroke-width="3.5"/>
+  <text x="102" y="79" class="f small" font-weight="700" fill="#1D4ED8">좌측 Y축: Pod 레플리카 수 (3 → 10)</text>
+  <line x1="330" y1="75" x2="364" y2="75" stroke="#EA580C" stroke-width="2.8" stroke-dasharray="6,3"/>
+  <text x="372" y="79" class="f small" font-weight="700" fill="#C2410C">우측 Y축: 평균 CPU 사용률 (%)</text>
+  <line x1="600" y1="75" x2="634" y2="75" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4,4"/>
+  <text x="642" y="79" class="f small" font-weight="700" fill="#DC2626">HPA 목표 기준선 (requests.cpu 50%)</text>
+
+  <!-- Phase Background Bands -->
+  <rect x="120" y="106" width="140" height="278" rx="4" fill="#F1F5F9"/>
+  <rect x="260" y="106" width="265" height="278" rx="4" fill="#DBEAFE"/>
+  <rect x="525" y="106" width="185" height="278" rx="4" fill="#FEF3C7"/>
+  <rect x="710" y="106" width="172" height="278" rx="4" fill="#D1FAE5"/>
+
+  <!-- Phase Headers -->
+  <text x="190" y="128" text-anchor="middle" class="f bt" fill="#334155">1. 평시 (Baseline)</text>
+  <text x="392" y="128" text-anchor="middle" class="f bt" fill="#1D4ED8">2. k6 부하 구간 (Scale-up)</text>
+  <text x="617" y="128" text-anchor="middle" class="f bt" fill="#B45309">3. 안정화 대기 (120초)</text>
+  <text x="796" y="128" text-anchor="middle" class="f bt" fill="#047857">4. 단계 축소 (Scale-down)</text>
+
+  <!-- Left Y Axis (Pods) -->
+  <line x1="120" y1="142" x2="120" y2="384" stroke="#1D4ED8" stroke-width="1.8"/>
+  <text x="112" y="164" text-anchor="end" class="f small" font-weight="700" fill="#1D4ED8">10 Pods</text>
+  <text x="112" y="256" text-anchor="end" class="f small" fill="#1D4ED8">6 Pods</text>
+  <text x="112" y="346" text-anchor="end" class="f small" font-weight="700" fill="#1D4ED8">3 Pods</text>
+  <text x="112" y="362" text-anchor="end" class="f" font-size="9.5" fill="#475569">(minReplicas)</text>
+
+  <!-- Right Y Axis (CPU %) -->
+  <line x1="882" y1="142" x2="882" y2="384" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="890" y="164" class="f small" font-weight="700" fill="#C2410C">100%</text>
+  <text x="890" y="256" class="f small" font-weight="700" fill="#DC2626">50% (목표)</text>
+  <text x="890" y="346" class="f small" fill="#C2410C">10%</text>
+
+  <!-- Red dashed CPU 50% threshold line -->
+  <line x1="120" y1="252" x2="882" y2="252" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5,4"/>
+
+  <!-- Orange dashed CPU Utilization Curve (Right Y Axis: 10%=346, 50%=252, 95%=166) -->
+  <path d="M 120 342 L 260 342 L 292 252 L 325 178 L 385 198 L 445 224 L 525 236 L 555 338 L 880 342" fill="none" stroke="#EA580C" stroke-width="3" stroke-dasharray="7,4"/>
+
+  <!-- Blue solid Pod Replica Step Curve (Left Y Axis: 3=342, 6=252, 10=162) -->
+  <path d="M 120 342 H 322 V 272 H 374 V 214 H 432 V 162 H 710 V 224 H 772 V 286 H 832 V 342 H 880" fill="none" stroke="#1D4ED8" stroke-width="3.6"/>
+
+  <!-- Key Event Markers -->
+  <circle cx="260" cy="342" r="5.5" fill="#DC2626"/>
+  <text x="260" y="370" text-anchor="middle" class="f" font-size="10.5" font-weight="700" fill="#DC2626">k6 부하 시작</text>
+
+  <circle cx="292" cy="252" r="5" fill="#EA580C"/>
+  <text x="342" y="164" text-anchor="middle" class="f" font-size="10.5" font-weight="700" fill="#C2410C">CPU 50% 돌파</text>
+
+  <circle cx="322" cy="272" r="5" fill="#1D4ED8"/>
+  <text x="386" y="316" text-anchor="middle" class="f" font-size="10.5" font-weight="700" fill="#1E40AF">Scale-up Latency</text>
+  <text x="386" y="331" text-anchor="middle" class="f" font-size="9.5" fill="#1E40AF">(안정화 30초 후 증설)</text>
+
+  <text x="488" y="152" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#1D4ED8">Peak 10 Pods</text>
+
+  <circle cx="525" cy="236" r="5" fill="#D97706"/>
+  <text x="617" y="196" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#92400E">부하 종료 → CPU 급락</text>
+  <text x="617" y="214" text-anchor="middle" class="f" font-size="10.5" fill="#B45309">scaleDown 120초 대기</text>
+  <text x="617" y="230" text-anchor="middle" class="f" font-size="10" fill="#B45309">(플래핑 방지)</text>
+
+  <text x="796" y="196" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#047857">단계적 축소</text>
+  <text x="796" y="370" text-anchor="middle" class="f" font-size="10.5" font-weight="700" fill="#065F46">minReplicas=3 하한 유지</text>
+
+  <!-- X Axis -->
+  <line x1="120" y1="384" x2="890" y2="384" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+  <!-- Right Spec Box -->
+  <rect x="962" y="106" width="198" height="278" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="976" y="132" class="f bt" fill="#1D4ED8">dev / demo HPA 설정</text>
+  <line x1="974" y1="142" x2="1148" y2="142" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="976" y="164" class="f body">• 기준: requests.cpu 50%</text>
+  <text x="976" y="186" class="f body">• scaleUp 안정화: 30초</text>
+  <text x="976" y="208" class="f body">• scaleDown 안정화: 120초</text>
+  <line x1="974" y1="220" x2="1148" y2="220" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="976" y="242" class="f body">• nginx-web : 3 → 10</text>
+  <text x="976" y="264" class="f body">• httpbin : 2 → 6</text>
+  <text x="976" y="286" class="f body">• redis / pg* : 1 → 4</text>
+  <text x="976" y="308" class="f body">• rabbitmq* : 1 → 3</text>
+  <text x="976" y="336" class="f small" fill="#B45309">*DB/MQ HPA는 로컬 실험용</text>
+  <text x="976" y="352" class="f small" fill="#B45309">(실운영은 Read Replica 권장)</text>
+  <text x="976" y="372" class="f small" font-weight="700" fill="#059669">PDB는 6개 앱 전체 적용</text>
+
+  <!-- Bottom Clarification Cards (HPA minReplicas vs PDB) -->
+  <rect x="20" y="464" width="572" height="140" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="40" y="492" class="f bt" fill="#065F46">헷갈리기 쉬운 구분: HPA minReplicas vs PDB (파드 중단 예산)</text>
+  <text x="40" y="518" class="f body">• HPA 스케일다운 하한선: PDB가 아니라 HPA 스펙의 <tspan font-weight="700" fill="#065F46">minReplicas</tspan>가 제어</text>
+  <text x="40" y="542" class="f body">• PDB(PodDisruptionBudget): <tspan font-weight="700" fill="#065F46">kubectl drain</tspan> 등 Eviction API 자발적 중단에 동작</text>
+  <text x="40" y="566" class="f body">• 실측 주의: 평시 1-replica 앱(redis·pg 등)에 minAvailable=1을 걸어 단일 워커 drain 시</text>
+  <text x="52" y="586" class="f body">타임아웃(데드락) 발생 → 실운영에선 2-replica 이상 앱에만 PDB 적용이 정석</text>
+
+  <rect x="608" y="464" width="572" height="140" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="628" y="492" class="f bt" fill="#92400E">실측 시 발견한 타이밍 포인트 (대시보드 vs HPA)</text>
+  <text x="628" y="518" class="f body">• HPA <tspan font-weight="700">scaleDown.stabilizationWindowSeconds</tspan> = <tspan font-weight="700" fill="#B45309">120초</tspan> 설정</text>
+  <text x="628" y="542" class="f body">• 대시보드 Scale Test 프리셋 기본 쿨다운은 <tspan font-weight="700" fill="#B45309">60초</tspan> (Heavy 90초)</text>
+  <text x="628" y="566" class="f body">• 따라서 축소 시작 시점까지 관찰하려면 커스텀 테스트 쿨다운을 150초 이상으로</text>
+  <text x="640" y="586" class="f body">늘려 실행해야 Scale-down 구간까지 한 차트에서 확인 가능</text>
+</svg>

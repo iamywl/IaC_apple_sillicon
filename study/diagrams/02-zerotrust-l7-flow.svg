@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <defs>
+    <style>
+      .f { font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Pretendard', sans-serif; }
+      .fm { font-family: 'Noto Sans Mono CJK KR', monospace; }
+      .ptitle { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .sec { font-size: 13px; font-weight: 700; fill: #1E293B; }
+      .boxt { font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .boxs { font-size: 10.2px; fill: #475569; }
+      .lbl { font-size: 11.2px; font-weight: 700; }
+      .body { font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+
+  <!-- Center Vertical Divider -->
+  <line x1="600" y1="20" x2="600" y2="600" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="6,5"/>
+
+  <!-- ================= LEFT PANEL (a) ================= -->
+  <text x="300" y="42" text-anchor="middle" class="f ptitle">(a) 제로 트러스트 양방향 정책 (Egress + Ingress) &amp; conntrack</text>
+
+  <rect x="24" y="58" width="552" height="36" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="300" y="81" text-anchor="middle" class="f lbl" fill="#B91C1C">전제: default-deny-all → 모든 Ingress 차단, Egress는 CoreDNS(:53)만 허용</text>
+
+  <!-- Case 1: Blocked -->
+  <rect x="24" y="108" width="552" height="176" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+  <text x="42" y="132" class="f sec" fill="#C2410C">함정 케이스: DB 앞문(Ingress)만 열고 앱 뒷문(Egress)을 빼먹은 경우</text>
+
+  <rect x="38" y="148" width="154" height="70" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="115" y="173" text-anchor="middle" class="f boxt">Keycloak 파드</text>
+  <text x="115" y="192" text-anchor="middle" class="fm boxs">Egress: DNS(:53)만</text>
+  <text x="115" y="209" text-anchor="middle" class="f" font-size="10.5" font-weight="700" fill="#DC2626">뒷문(:5432) 잠김</text>
+
+  <line x1="192" y1="183" x2="254" y2="183" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <circle cx="272" cy="183" r="14" fill="#DC2626"/>
+  <path d="M 266 177 L 278 189 M 278 177 L 266 189" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="272" y="156" text-anchor="middle" class="f lbl" fill="#DC2626">출발지 DROP</text>
+
+  <line x1="290" y1="183" x2="394" y2="183" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-gray)"/>
+  <text x="342" y="175" text-anchor="middle" class="f" font-size="10" fill="#64748B">패킷 미도달</text>
+
+  <rect x="402" y="148" width="160" height="70" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+  <text x="482" y="173" text-anchor="middle" class="f boxt">PostgreSQL</text>
+  <text x="482" y="192" text-anchor="middle" class="fm boxs">TCP :5432</text>
+  <text x="482" y="209" text-anchor="middle" class="f" font-size="10.5" font-weight="700" fill="#059669">앞문(Ingress) 열림</text>
+
+  <rect x="38" y="232" width="524" height="38" rx="6" fill="#FFFFFF" stroke="#FB923C" stroke-width="1"/>
+  <text x="300" y="255" text-anchor="middle" class="f body" fill="#9A3412">결과: 출발지 Egress가 패킷을 폐기(DROP) → 무응답(no response) · TCP 타임아웃</text>
+
+  <!-- Case 2: Allowed -->
+  <rect x="24" y="300" width="552" height="296" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="42" y="324" class="f sec" fill="#065F46">정상 설계: 출발지 Egress + 목적지 Ingress 양방향 허용 (conntrack 자동 응답)</text>
+
+  <rect x="38" y="342" width="160" height="70" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+  <text x="118" y="366" text-anchor="middle" class="f boxt">Keycloak 파드</text>
+  <text x="118" y="384" text-anchor="middle" class="fm" font-size="9.5" fill="#475569">allow-keycloak-egress</text>
+  <text x="118" y="402" text-anchor="middle" class="f" font-size="10.5" font-weight="700" fill="#059669">뒷문(:5432) 개방</text>
+
+  <line x1="198" y1="364" x2="394" y2="364" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="296" y="355" text-anchor="middle" class="f lbl" fill="#047857">① 요청 TCP SYN (:5432)</text>
+
+  <rect x="402" y="342" width="160" height="70" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+  <text x="482" y="366" text-anchor="middle" class="f boxt">PostgreSQL</text>
+  <text x="482" y="384" text-anchor="middle" class="fm" font-size="9.2" fill="#475569">allow-keycloak-to-postgres</text>
+  <text x="482" y="402" text-anchor="middle" class="f" font-size="10.5" font-weight="700" fill="#059669">앞문(:5432) 개방</text>
+
+  <!-- Conntrack box -->
+  <rect x="76" y="430" width="448" height="58" rx="8" fill="#047857"/>
+  <text x="300" y="453" text-anchor="middle" class="f" font-size="12.2" font-weight="700" fill="#FFFFFF">Cilium eBPF conntrack (최초 SYN 통과 시 연결 상태 기록)</text>
+  <text x="300" y="474" text-anchor="middle" class="fm" font-size="10.8" fill="#A7F3D0">[keycloak:ephemeral ↔ postgres:5432 | CT_REPLY → ESTABLISHED]</text>
+
+  <!-- Return arrow -->
+  <line x1="402" y1="514" x2="206" y2="514" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="300" y="505" text-anchor="middle" class="f lbl" fill="#047857">② SYN-ACK 및 응답 패킷 → 별도 Ingress 규칙 없이 자동 통과</text>
+
+  <rect x="38" y="538" width="524" height="44" rx="6" fill="#FFFFFF" stroke="#4ADE80" stroke-width="1"/>
+  <text x="300" y="557" text-anchor="middle" class="f body" font-weight="700" fill="#065F46">결론: 신규 연결은 [Egress + Ingress] 양방향 개방 필수</text>
+  <text x="300" y="574" text-anchor="middle" class="f" font-size="10.5" fill="#047857">일단 SYN이 통과하면 SYN-ACK과 이후 응답 패킷은 conntrack이 기억해 자동 허용</text>
+
+  <!-- ================= RIGHT PANEL (b) ================= -->
+  <text x="900" y="42" text-anchor="middle" class="f ptitle">(b) Cilium eBPF + Envoy L7 HTTP 메서드 필터링</text>
+
+  <rect x="624" y="58" width="552" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="900" y="81" text-anchor="middle" class="f lbl" fill="#1D4ED8">정책: allow-nginx-to-httpbin (TCP :80 연결 + 평문 HTTP GET만 허용)</text>
+
+  <!-- Source pods -->
+  <rect x="630" y="136" width="150" height="168" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="705" y="166" text-anchor="middle" class="f boxt" fill="#1D4ED8">nginx-web 파드</text>
+  <text x="705" y="185" text-anchor="middle" class="fm boxs">app: nginx-web</text>
+  <rect x="646" y="204" width="118" height="28" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="705" y="222" text-anchor="middle" class="fm" font-size="11" font-weight="700" fill="#047857">GET /get</text>
+  <rect x="646" y="256" width="118" height="28" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="705" y="274" text-anchor="middle" class="fm" font-size="11" font-weight="700" fill="#B91C1C">POST /post</text>
+
+  <rect x="630" y="366" width="150" height="86" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="705" y="396" text-anchor="middle" class="f boxt" fill="#334155">미인가 파드</text>
+  <text x="705" y="415" text-anchor="middle" class="fm boxs">app: rogue-client</text>
+  <text x="705" y="436" text-anchor="middle" class="f" font-size="10.5" fill="#64748B">화이트리스트 외 접근</text>
+
+  <!-- Center Cilium L7 Gate -->
+  <rect x="824" y="120" width="164" height="350" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+  <text x="906" y="148" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#0F766E">Cilium eBPF</text>
+  <text x="906" y="166" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#0F766E">+ 노드 Envoy L7 필터</text>
+  <line x1="838" y1="178" x2="974" y2="178" stroke="#99F6E4" stroke-width="1.2"/>
+
+  <!-- Gate Check 1 -->
+  <rect x="838" y="194" width="136" height="50" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="906" y="215" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#047857">L3/L4 라벨 일치</text>
+  <text x="906" y="233" text-anchor="middle" class="fm" font-size="10.5" fill="#065F46">HTTP GET → 통과</text>
+
+  <!-- Gate Check 2 -->
+  <rect x="838" y="264" width="136" height="58" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="906" y="285" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#B91C1C">L3/L4 통과했으나</text>
+  <text x="906" y="303" text-anchor="middle" class="fm" font-size="10.5" fill="#991B1B">POST → 403 반환</text>
+  <text x="906" y="317" text-anchor="middle" class="f" font-size="9.5" fill="#DC2626">(Envoy L7 거부)</text>
+
+  <!-- Gate Check 3 -->
+  <rect x="838" y="384" width="136" height="58" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="906" y="405" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#B91C1C">L3/L4 단계 거부</text>
+  <text x="906" y="423" text-anchor="middle" class="fm" font-size="10.5" fill="#991B1B">라벨 불일치 DROP</text>
+  <text x="906" y="437" text-anchor="middle" class="f" font-size="9.5" fill="#DC2626">(TCP 연결 자체 불가)</text>
+
+  <!-- Target pod -->
+  <rect x="1040" y="158" width="136" height="114" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="1108" y="190" text-anchor="middle" class="f boxt" fill="#065F46">httpbin 파드</text>
+  <text x="1108" y="210" text-anchor="middle" class="fm boxs">TCP :80</text>
+  <text x="1108" y="232" text-anchor="middle" class="f" font-size="10.5" font-weight="700" fill="#059669">200 OK 응답</text>
+  <text x="1108" y="252" text-anchor="middle" class="f" font-size="9.5" fill="#475569">(평문 HTTP 구간)</text>
+
+  <!-- Arrows in Right Panel -->
+  <line x1="780" y1="218" x2="820" y2="218" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="988" y1="218" x2="1034" y2="218" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="1012" y="208" text-anchor="middle" class="f" font-size="9.5" font-weight="700" fill="#047857">OK</text>
+
+  <line x1="780" y1="274" x2="820" y2="288" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <circle cx="1014" cy="293" r="12" fill="#DC2626"/>
+  <path d="M 1009 288 L 1019 298 M 1019 288 L 1009 298" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="988" y1="293" x2="1000" y2="293" stroke="#DC2626" stroke-width="2"/>
+  <text x="1034" y="297" class="f lbl" fill="#DC2626">403 응답 (L7 차단)</text>
+
+  <line x1="780" y1="412" x2="820" y2="412" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <circle cx="1014" cy="412" r="12" fill="#DC2626"/>
+  <path d="M 1009 407 L 1019 417 M 1019 407 L 1009 417" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="988" y1="412" x2="1000" y2="412" stroke="#DC2626" stroke-width="2"/>
+  <text x="1034" y="416" class="f lbl" fill="#DC2626">무응답 패킷 폐기</text>
+
+  <!-- Bottom comparison box -->
+  <rect x="624" y="486" width="552" height="110" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="640" y="510" class="f sec" fill="#0F172A">일반 NetworkPolicy와의 차이 &amp; mTLS 조합 주의점</text>
+  <text x="640" y="533" class="f body">• 기본 NetworkPolicy(iptables): IP·포트(L3/L4)만 판별 → 같은 80번 포트 내 GET/POST 구분 불가</text>
+  <text x="640" y="554" class="f body">• Cilium L7 정책: HTTP 메서드 단위 차단 + Hubble로 차단 사유 실시간 확인</text>
+  <text x="640" y="576" class="f body" fill="#B45309">※ 주의: Istio STRICT mTLS가 트래픽을 암호화하면 Cilium이 HTTP를 못 읽음 → 실무에선 L7 인가를</text>
+  <text x="652" y="591" class="f body" fill="#B45309">Istio AuthorizationPolicy로 일원화하거나, mTLS와 Cilium L7 구간을 분리 설계해야 함</text>
+</svg>

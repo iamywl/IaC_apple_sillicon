@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <defs>
+    <style>
+      .f { font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Pretendard', sans-serif; }
+      .fm { font-family: 'Noto Sans Mono CJK KR', monospace; }
+      .title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .ctitle { font-size: 13px; font-weight: 700; }
+      .ntitle { font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .body { font-size: 11px; fill: #334155; }
+      .small { font-size: 10px; fill: #475569; }
+      .app { font-size: 10.5px; font-weight: 700; fill: #0F172A; }
+      .appsub { font-size: 9.5px; fill: #475569; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+
+  <!-- Left Host Container -->
+  <rect x="20" y="16" width="872" height="588" rx="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+  <text x="38" y="42" class="f title">Apple Silicon Mac Host · Tart VM Layer (Hypervisor.framework · softnet 가상 L2망 192.168.65~66.x)</text>
+
+  <!-- 1. platform cluster -->
+  <rect x="38" y="58" width="406" height="240" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <path d="M 48 58 H 434 A 10 10 0 0 1 444 68 V 96 H 38 V 68 A 10 10 0 0 1 48 58 Z" fill="#EFF6FF"/>
+  <line x1="38" y1="96" x2="444" y2="96" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="50" y="76" class="f ctitle" fill="#1D4ED8">platform (관제 · 3 VM · 7C/24G)</text>
+  <text x="434" y="76" text-anchor="end" class="fm small" fill="#1E40AF">Pod 10.10/16 · Svc 10.96/16</text>
+  <text x="50" y="90" class="f" font-size="9.5" fill="#3B82F6">워커 2대 풀에 동적 스케줄링 (nodeSelector 미적용 · 논리적 역할 구분)</text>
+
+  <rect x="52" y="106" width="378" height="36" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="64" y="123" class="f ntitle">platform-master (2C/4G)</text>
+  <text x="64" y="137" class="f small">Control Plane · 일일 etcd 스냅샷 크론 (로컬 디스크 5개 보관)</text>
+
+  <rect x="52" y="150" width="378" height="138" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="64" y="166" class="f small" font-weight="700" fill="#1D4ED8">Worker Pool: platform-worker1 (3C/12G) + platform-worker2 (2C/8G)</text>
+
+  <rect x="62" y="174" width="174" height="104" rx="6" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.2"/>
+  <text x="72" y="191" class="f ntitle" fill="#0369A1">관측 스택 (Observability)</text>
+  <text x="72" y="210" class="f body">• Prometheus (:30090*)</text>
+  <text x="72" y="228" class="f body">• Grafana (:30300)</text>
+  <text x="72" y="246" class="f body">• Loki + Promtail (DS)</text>
+  <text x="72" y="264" class="f body">• AlertManager (:30903)</text>
+
+  <rect x="246" y="174" width="174" height="104" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="256" y="191" class="f ntitle" fill="#3730A3">CI/CD · 레지스트리 · 백업</text>
+  <text x="256" y="210" class="f body">• Jenkins CI (:30900)</text>
+  <text x="256" y="228" class="f body">• ArgoCD (:30800)</text>
+  <text x="256" y="246" class="f body">• Harbor (:30400)</text>
+  <text x="256" y="264" class="f body">• Velero · Sealed Secrets</text>
+
+  <!-- GitOps Design Arrow platform -> dev (dashed: template/planned) -->
+  <line x1="444" y1="214" x2="468" y2="214" stroke="#2563EB" stroke-width="2" stroke-dasharray="3,2" marker-end="url(#arr-blue)"/>
+  <text x="457" y="205" text-anchor="middle" class="f" font-size="8.5" font-weight="700" fill="#1D4ED8">Sync</text>
+
+  <!-- 2. dev cluster -->
+  <rect x="470" y="58" width="406" height="240" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+  <path d="M 480 58 H 866 A 10 10 0 0 1 876 68 V 96 H 470 V 68 A 10 10 0 0 1 480 58 Z" fill="#F0FDFA"/>
+  <line x1="470" y1="96" x2="876" y2="96" stroke="#99F6E4" stroke-width="1"/>
+  <text x="482" y="76" class="f ctitle" fill="#0F766E">dev (개발/실험 · 2 VM · 4C/12G)</text>
+  <text x="866" y="76" text-anchor="end" class="fm small" fill="#0F766E">Pod 10.20/16 · Svc 10.97/16</text>
+  <text x="482" y="90" class="f" font-size="9.5" fill="#0D9488">Cilium L7 정책 · Istio 메시 · HPA/PDB · OPA Gatekeeper 실험</text>
+
+  <rect x="484" y="106" width="378" height="36" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="496" y="123" class="f ntitle">dev-master (2C/4G)</text>
+  <text x="496" y="137" class="f small">Control Plane · OPA Gatekeeper (1 deny / 3 warn) · Quota</text>
+
+  <rect x="484" y="150" width="378" height="138" rx="6" fill="#F8FAFC" stroke="#0D9488" stroke-width="1.4"/>
+  <text x="496" y="167" class="f ntitle" fill="#0F766E">dev-worker1 (2C/8G) — demo 네임스페이스 6종 앱</text>
+
+  <!-- Demo app topology inside dev-worker1 (verified against network-policies) -->
+  <rect x="496" y="178" width="94" height="42" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="543" y="196" text-anchor="middle" class="f app">nginx-web</text>
+  <text x="543" y="211" text-anchor="middle" class="fm appsub">:30080 (3→10)</text>
+
+  <!-- nginx -> httpbin (GET) -->
+  <line x1="590" y1="194" x2="620" y2="194" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="605" y="188" text-anchor="middle" class="fm" font-size="8.5" font-weight="700" fill="#047857">GET</text>
+
+  <!-- nginx -> redis (verified allow-nginx-to-redis.yaml) -->
+  <path d="M 590 212 H 604 V 230 H 742 V 206 H 750" fill="none" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <text x="676" y="226" text-anchor="middle" class="fm" font-size="8.5" fill="#1D4ED8">nginx → redis (:6379)</text>
+
+  <rect x="624" y="176" width="106" height="40" rx="5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+  <text x="677" y="193" text-anchor="middle" class="f app">httpbin v1/v2</text>
+  <text x="677" y="208" text-anchor="middle" class="fm appsub">Canary 80:20</text>
+
+  <!-- httpbin -> rabbitmq/postgres (dashed: Egress policy pending) -->
+  <line x1="730" y1="190" x2="752" y2="190" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-slate)"/>
+
+  <rect x="755" y="175" width="98" height="46" rx="5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+  <text x="804" y="194" text-anchor="middle" class="f app">redis · mq</text>
+  <text x="804" y="211" text-anchor="middle" class="fm appsub">Cache · AMQP</text>
+
+  <rect x="496" y="238" width="110" height="40" rx="5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+  <text x="551" y="255" text-anchor="middle" class="f app">keycloak (SSO)</text>
+  <text x="551" y="270" text-anchor="middle" class="fm appsub">:30880</text>
+
+  <line x1="606" y1="258" x2="750" y2="258" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="678" y="252" text-anchor="middle" class="fm" font-size="8.5" fill="#5B21B6">TCP :5432 (양방향 허용)</text>
+
+  <rect x="755" y="237" width="98" height="42" rx="5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+  <text x="804" y="255" text-anchor="middle" class="f app">postgres 16</text>
+  <text x="804" y="270" text-anchor="middle" class="fm appsub">RDBMS (:5432)</text>
+
+  <!-- 3. staging cluster -->
+  <rect x="38" y="314" width="406" height="146" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <path d="M 48 314 H 434 A 10 10 0 0 1 444 324 V 350 H 38 V 324 A 10 10 0 0 1 48 314 Z" fill="#FFFBEB"/>
+  <line x1="38" y1="350" x2="444" y2="350" stroke="#FDE68A" stroke-width="1"/>
+  <text x="50" y="336" class="f ctitle" fill="#B45309">staging (사전 검증 · 2 VM · 4C/12G)</text>
+  <text x="434" y="336" text-anchor="end" class="fm small" fill="#B45309">Pod 10.30/16 · Svc 10.98/16</text>
+
+  <rect x="52" y="362" width="174" height="86" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="64" y="382" class="f ntitle">staging-master (2C/4G)</text>
+  <text x="64" y="403" class="f body">• Control Plane</text>
+  <text x="64" y="421" class="f body">• RBAC 권한 분리</text>
+  <text x="64" y="439" class="f body">• etcd 일일 스냅샷</text>
+
+  <rect x="238" y="362" width="192" height="86" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="250" y="382" class="f ntitle" fill="#92400E">staging-worker1 (2C/8G)</text>
+  <text x="250" y="403" class="f body">• 운영 배포 직전 리허설</text>
+  <text x="250" y="421" class="f body">• metrics-server</text>
+  <text x="250" y="439" class="f body">• ResourceQuota · LimitRange</text>
+
+  <!-- 4. prod cluster -->
+  <rect x="470" y="314" width="406" height="146" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+  <path d="M 480 314 H 866 A 10 10 0 0 1 876 324 V 350 H 470 V 324 A 10 10 0 0 1 480 314 Z" fill="#FEF2F2"/>
+  <line x1="470" y1="350" x2="876" y2="350" stroke="#FECACA" stroke-width="1"/>
+  <text x="482" y="336" class="f ctitle" fill="#B91C1C">prod (운영 · 3 VM · 6C/20G)</text>
+  <text x="866" y="336" text-anchor="end" class="fm small" fill="#B91C1C">Pod 10.40/16 · Svc 10.99/16</text>
+
+  <rect x="484" y="362" width="118" height="86" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="494" y="382" class="f ntitle">prod-master</text>
+  <text x="494" y="399" class="f small">2C / 4G (단일 CP)</text>
+  <text x="494" y="419" class="f small">• Control Plane</text>
+  <text x="494" y="437" class="f small">• etcd 스냅샷</text>
+
+  <rect x="612" y="362" width="120" height="86" rx="6" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="622" y="382" class="f ntitle" fill="#991B1B">prod-worker1</text>
+  <text x="622" y="399" class="f small">2C / 8G</text>
+  <text x="622" y="419" class="f small">• 운영 워크로드 #1</text>
+  <text x="622" y="437" class="f small">• Quota · Limit</text>
+
+  <rect x="742" y="362" width="120" height="86" rx="6" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="752" y="382" class="f ntitle" fill="#991B1B">prod-worker2</text>
+  <text x="752" y="399" class="f small">2C / 8G</text>
+  <text x="752" y="419" class="f small">• 운영 워크로드 #2</text>
+  <text x="752" y="437" class="f small" fill="#B91C1C">• 워커 이중화</text>
+
+  <!-- Shared Layer Bar -->
+  <rect x="38" y="478" width="838" height="48" rx="8" fill="#0F172A"/>
+  <text x="457" y="499" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#FFFFFF">전 클러스터 공통 기반 계층</text>
+  <text x="457" y="517" text-anchor="middle" class="f" font-size="11.2" fill="#93C5FD">Ubuntu 24.04 ARM64  ·  containerd (SystemdCgroup)  ·  kubeadm v1.31  ·  Cilium eBPF (kube-proxy 대체)  ·  Hubble (:31235)</text>
+
+  <!-- Footnote -->
+  <rect x="38" y="538" width="838" height="52" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="52" y="558" class="f small" font-weight="700" fill="#0F172A">규모 요약 (clusters.json 코드 기준): 4클러스터 · 10대 VM (21 vCPU / 68GB RAM)  |  *Prometheus :30090은 별도 패치 기준</text>
+  <text x="52" y="577" class="f small" fill="#475569">※ prod는 워커 계층만 2대 이중화(컨트롤 플레인 1대). 보안 랩 확장 시 cks/seclab 추가(6클러스터 · 14 VM) 구조 지원</text>
+
+  <!-- Dashed connection between Right Host Panel and Left Clusters -->
+  <line x1="924" y1="285" x2="895" y2="285" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arr-teal)"/>
+  <line x1="895" y1="305" x2="924" y2="305" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arr-teal)"/>
+
+  <!-- Right Control Panel -->
+  <rect x="926" y="16" width="254" height="588" rx="12" fill="#FFFFFF" stroke="#475569" stroke-width="1.8" stroke-dasharray="7,5"/>
+  <text x="1053" y="42" text-anchor="middle" class="f title">로컬 관제 &amp; IaC 제어</text>
+  <text x="1053" y="59" text-anchor="middle" class="f small">(Mac Host 프로세스)</text>
+
+  <!-- SRE Dashboard Box -->
+  <rect x="942" y="74" width="222" height="134" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="954" y="96" class="f ntitle" fill="#1D4ED8">SRE 운영 대시보드</text>
+  <text x="954" y="117" class="f body">• Vite + React 19 (:3000)</text>
+  <text x="954" y="136" class="f body">• Express 5 (:3001 · 11 REST API)</text>
+  <text x="954" y="155" class="f body">• 6개 페이지 · 16개 부하 프리셋</text>
+  <text x="954" y="174" class="f body">• 백그라운드 스냅샷 캐시</text>
+  <text x="954" y="193" class="f small" fill="#1E40AF">메모리 즉시 조회 (수 ms 응답)</text>
+
+  <!-- Collection / Control Channel -->
+  <rect x="942" y="224" width="222" height="140" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="954" y="246" class="f ntitle" fill="#0F766E">관측 · 제어 통로</text>
+  <text x="954" y="268" class="f body">• ssh2 상시 풀 (10대 VM)</text>
+  <text x="954" y="288" class="f body">• kubectl (kubeconfig 4종)</text>
+  <text x="954" y="308" class="f body">• Hubble CLI 플로우 수집</text>
+  <text x="954" y="328" class="f body">• K8s Job 런처 (k6 / stress)</text>
+  <text x="954" y="350" class="f small" fill="#0F766E">5초/10초/30초 비동기 수집 루프</text>
+
+  <!-- IaC Automation Box -->
+  <rect x="942" y="380" width="222" height="128" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="954" y="402" class="f ntitle">IaC &amp; Day-2 자동화</text>
+  <text x="954" y="423" class="f body">• config/clusters.json (SSoT)</text>
+  <text x="954" y="442" class="f body">• scripts/install.sh (17 Phase)</text>
+  <text x="954" y="461" class="f body">• terraform/ (Helm + 래퍼 모듈)</text>
+  <text x="954" y="480" class="f body">• boot.sh + IP Drift 자동 복구</text>
+  <text x="954" y="498" class="f small" fill="#475569">골든 이미지: 45~60분 → 15~20분</text>
+
+  <!-- Legend -->
+  <rect x="942" y="522" width="222" height="68" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="954" y1="540" x2="988" y2="540" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="996" y="544" class="f small">실제 허용된 서비스 트래픽</text>
+  <line x1="954" y1="560" x2="988" y2="560" stroke="#0D9488" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-teal)"/>
+  <text x="996" y="564" class="f small">SSH / kubectl 관측·제어</text>
+  <line x1="954" y1="580" x2="988" y2="580" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-slate)"/>
+  <text x="996" y="584" class="f small">설계/템플릿 (추가 연동 과제)</text>
+</svg>

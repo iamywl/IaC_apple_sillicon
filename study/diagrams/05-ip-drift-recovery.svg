@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <defs>
+    <style>
+      .f { font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Pretendard', sans-serif; }
+      .fm { font-family: 'Noto Sans Mono CJK KR', monospace; }
+      .title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .bt { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .body { font-size: 11.5px; fill: #334155; }
+      .small { font-size: 10.5px; fill: #475569; }
+    </style>
+    <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+
+  <!-- Top Trigger Section -->
+  <rect x="20" y="18" width="1160" height="122" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="42" y="48" class="f title" fill="#B91C1C">왜 맥북만 껐다 켜면 클러스터가 깨질까? — Tart DHCP IP Drift 발생 구조</text>
+
+  <rect x="42" y="64" width="330" height="58" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.4"/>
+  <text x="207" y="88" text-anchor="middle" class="f bt">맥북 재부팅 → Tart DHCP 재할당</text>
+  <text x="207" y="110" text-anchor="middle" class="fm body" fill="#DC2626">마스터 IP: 192.168.65.2 → .65.9 (변동)</text>
+
+  <line x1="372" y1="93" x2="418" y2="93" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+  <rect x="424" y="64" width="358" height="58" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="603" y="88" text-anchor="middle" class="f bt" fill="#B91C1C">kubeadm 클러스터는 최초 IP에 강결합</text>
+  <text x="603" y="110" text-anchor="middle" class="f body">인증서 SAN · 정적 파드 · 워커 · CNI 4곳 연쇄 실패</text>
+
+  <line x1="782" y1="93" x2="824" y2="93" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+  <rect x="830" y="64" width="328" height="58" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+  <text x="994" y="88" text-anchor="middle" class="f bt" fill="#92400E">Q. 고정 IP를 주면 안 되나?</text>
+  <text x="994" y="110" text-anchor="middle" class="f small" fill="#92400E">macOS Virtualization DHCP 특성상 고정 미보장 → 자동 복구</text>
+
+  <!-- Main 4-Step Recovery Pipeline -->
+  <rect x="20" y="158" width="1160" height="352" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="42" y="188" class="f title" fill="#C2410C">자동 복구 절차: boot.sh (02-wait-clusters.sh 로컬 kubeconfig 갱신 선행 → fix-cluster-ip-drift.sh)</text>
+
+  <!-- Step 1 -->
+  <rect x="42" y="208" width="256" height="278" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <path d="M 52 208 H 288 A 10 10 0 0 1 298 218 V 252 H 42 V 218 A 10 10 0 0 1 52 208 Z" fill="#EFF6FF"/>
+  <text x="58" y="236" class="f bt" fill="#1D4ED8">① API 서버 인증서 SAN 재발급</text>
+  <text x="58" y="276" class="f body" font-weight="700">깨진 이유:</text>
+  <text x="58" y="296" class="f body">인증서 허용 IP 목록(SAN)에</text>
+  <text x="58" y="314" class="f body">새 IP·Service CIDR 첫 IP 누락</text>
+  <line x1="56" y1="328" x2="284" y2="328" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="58" y="348" class="f body" font-weight="700" fill="#1D4ED8">복구 동작 (조건부 실행):</text>
+  <text x="58" y="368" class="fm small">kubeadm init phase certs</text>
+  <text x="58" y="386" class="fm small">--apiserver-advertise-address</text>
+  <text x="58" y="404" class="fm small" fill="#B91C1C">--service-cidr=10.97.0.0/16</text>
+  <text x="58" y="421" class="f small" fill="#B91C1C">(예: dev → 10.97.0.1 필수!)</text>
+  <rect x="54" y="440" width="232" height="32" rx="6" fill="#EFF6FF"/>
+  <text x="170" y="460" text-anchor="middle" class="f small" font-weight="700" fill="#1E40AF">→ CoreDNS TLS 검증 복구</text>
+
+  <line x1="298" y1="346" x2="324" y2="346" stroke="#EA580C" stroke-width="2.6" marker-end="url(#arr-org)"/>
+
+  <!-- Step 2 -->
+  <rect x="330" y="208" width="256" height="278" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+  <path d="M 340 208 H 576 A 10 10 0 0 1 586 218 V 252 H 330 V 218 A 10 10 0 0 1 340 208 Z" fill="#EEF2FF"/>
+  <text x="346" y="236" class="f bt" fill="#3730A3">② 정적 파드 강제 리로드</text>
+  <text x="346" y="276" class="f body" font-weight="700">깨진 이유:</text>
+  <text x="346" y="296" class="f body">apiserver·controller·scheduler가</text>
+  <text x="346" y="314" class="f body">메모리에 옛 IP 설정을 계속 유지</text>
+  <line x1="344" y1="328" x2="572" y2="328" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="346" y="348" class="f body" font-weight="700" fill="#3730A3">복구 동작 (왜 파일 이동?):</text>
+  <text x="346" y="368" class="fm small">/etc/kubernetes/*.conf 치환</text>
+  <text x="346" y="386" class="f body">정적 파드는 kubelet이 로컬 YAML</text>
+  <text x="346" y="404" class="f body">폴더를 감시하므로 manifests를</text>
+  <text x="346" y="422" class="f body">임시 이동→8초 뒤 복귀로 재기동</text>
+  <rect x="342" y="440" width="232" height="32" rx="6" fill="#EEF2FF"/>
+  <text x="458" y="460" text-anchor="middle" class="f small" font-weight="700" fill="#3730A3">→ 컨트롤러 리더 선출 정상화</text>
+
+  <line x1="586" y1="346" x2="612" y2="346" stroke="#EA580C" stroke-width="2.6" marker-end="url(#arr-org)"/>
+
+  <!-- Step 3 -->
+  <rect x="618" y="208" width="256" height="278" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+  <path d="M 628 208 H 864 A 10 10 0 0 1 874 218 V 252 H 618 V 218 A 10 10 0 0 1 628 208 Z" fill="#F0FDFA"/>
+  <text x="634" y="236" class="f bt" fill="#0F766E">③ 워커 kubelet 재연결</text>
+  <text x="634" y="276" class="f body" font-weight="700">깨진 이유:</text>
+  <text x="634" y="296" class="f body">워커 노드의 kubelet.conf가</text>
+  <text x="634" y="314" class="f body">옛 마스터 IP를 바라봐 NotReady</text>
+  <line x1="632" y1="328" x2="860" y2="328" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="634" y="348" class="f body" font-weight="700" fill="#0F766E">복구 동작:</text>
+  <text x="634" y="368" class="f body">클러스터 내 모든 워커에 SSH 접속</text>
+  <text x="634" y="388" class="fm small">/etc/kubernetes/kubelet.conf</text>
+  <text x="634" y="406" class="f body">server 주소를 새 마스터 IP로 치환</text>
+  <text x="634" y="424" class="fm small">systemctl restart kubelet</text>
+  <rect x="630" y="440" width="232" height="32" rx="6" fill="#F0FDFA"/>
+  <text x="746" y="460" text-anchor="middle" class="f small" font-weight="700" fill="#0F766E">→ 워커 노드 Ready 복귀</text>
+
+  <line x1="874" y1="346" x2="900" y2="346" stroke="#EA580C" stroke-width="2.6" marker-end="url(#arr-org)"/>
+
+  <!-- Step 4 -->
+  <rect x="906" y="208" width="256" height="278" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <path d="M 916 208 H 1152 A 10 10 0 0 1 1162 218 V 252 H 906 V 218 A 10 10 0 0 1 916 208 Z" fill="#ECFDF5"/>
+  <text x="922" y="236" class="f bt" fill="#065F46">④ Cilium · CoreDNS 갱신</text>
+  <text x="922" y="276" class="f body" font-weight="700">깨진 이유:</text>
+  <text x="922" y="296" class="f body">kube-proxy 대체 시 Cilium에 박은</text>
+  <text x="922" y="314" class="f body">KUBERNETES_SERVICE_HOST 구 IP</text>
+  <line x1="920" y1="328" x2="1148" y2="328" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="922" y="348" class="f body" font-weight="700" fill="#065F46">복구 동작:</text>
+  <text x="922" y="368" class="fm small">kubectl set env ds/cilium</text>
+  <text x="922" y="386" class="fm small">deploy/cilium-operator</text>
+  <text x="922" y="404" class="fm small">KUBERNETES_SERVICE_HOST=새IP</text>
+  <text x="922" y="422" class="f body">+ Cilium · CoreDNS 롤아웃 재시작</text>
+  <rect x="918" y="440" width="232" height="32" rx="6" fill="#ECFDF5"/>
+  <text x="1034" y="460" text-anchor="middle" class="f small" font-weight="700" fill="#065F46">→ eBPF CNI · 내부 DNS 복구</text>
+
+  <!-- Bottom Result Banner -->
+  <rect x="20" y="526" width="1160" height="76" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="42" y="555" class="f bt" fill="#065F46">복구 결과 &amp; 운영 참고</text>
+  <text x="42" y="579" class="f body">• 데이터(etcd·워크로드)를 지우지 않고 클러스터당 1~2분 안에 정상 수렴 (단, 단독 실행 시 로컬 kubeconfig IP 갱신 선행 필요)</text>
+  <text x="42" y="596" class="f small" fill="#047857">• 완전히 새로 밀고 싶을 때는 reset-cluster.sh 제공 — ②~④ 재기동은 매 실행 시 수행되는 결과 수렴형 자동 복구</text>
+</svg>

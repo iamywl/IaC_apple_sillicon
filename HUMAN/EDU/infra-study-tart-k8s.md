@@ -176,7 +176,9 @@ flowchart LR
 
 ### Terraform은 왜 같이 있나
 
-- 같은 과정을 Terraform 모듈 3개로도 돌릴 수 있음: `tart-vm → k8s-cluster → helm-releases`
+- 일부 과정을 Terraform 모듈 3개로도 돌릴 수 있음: `tart-vm → k8s-cluster → helm-releases` (01~08단계)
+  - 11·12단계는 `terraform/main.tf`의 `null_resource`가 스크립트를 부름
+  - 09·10·13~17단계는 Terraform에 없음 → `install.sh`로만 전체가 재현됨
 - 다만 Tart용 공식 Terraform Provider가 없음
   - 그래서 VM·클러스터 단계(`tart-vm`, `k8s-cluster`)는 `null_resource` + `local-exec`로 Bash 스크립트를 부름
   - Helm 차트 설치(`helm-releases`)만 공식 Helm Provider의 `helm_release`를 씀
@@ -217,7 +219,7 @@ flowchart LR
 | drain 보호 | PDB | nginx 최소 2개, 나머지 최소 1개 |
 
 - 실제로 확인이 필요한 조합 두 개 (코드만 봐서는 충돌 가능성이 큼)
-  - NodePort + STRICT: 사이드카가 붙은 nginx에 클러스터 밖 평문 요청이 NodePort로 들어오면 STRICT에서 거부될 수 있음. 정석은 Istio ingress gateway로 들어오는 것
+  - NodePort + STRICT: 사이드카가 붙은 nginx에 클러스터 밖 평문 요청이 NodePort로 들어오면 STRICT에서 거부될 수 있음. istio-ingressgateway(NodePort)는 12단계에서 설치되지만 데모 진입은 nginx·keycloak NodePort로 우회함. 진입을 gateway로 일원화하는 것이 정석
   - Cilium L7 + mTLS: nginx → httpbin은 사이드카끼리 암호화됨. 그러면 Cilium은 HTTP 내용을 못 읽어서 "GET만 허용" 규칙이 안 먹거나 트래픽이 막힐 수 있음. 메시 안에서 L7 제어는 보통 Istio AuthorizationPolicy로 함
 
 > **Background: kube-proxy와 Cilium (iptables vs eBPF)**

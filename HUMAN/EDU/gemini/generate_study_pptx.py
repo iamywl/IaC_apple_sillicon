@@ -4,7 +4,7 @@ Generate Google Slides-compatible 16:9 PPTX study deck (v2 — Gemini 4)
 for IaC_apple_sillicon (INFRA STUDY style).
 
 Usage:
-  /home/ywlee/.cache/ti-doc-tools/venv/bin/python study/generate_study_pptx.py
+  /home/ywlee/.cache/ti-doc-tools/venv/bin/python HUMAN/EDU/gemini/generate_study_pptx.py
 """
 
 from __future__ import annotations

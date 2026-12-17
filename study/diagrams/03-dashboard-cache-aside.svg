@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <defs>
+    <style>
+      .f { font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Pretendard', sans-serif; }
+      .fm { font-family: 'Noto Sans Mono CJK KR', monospace; }
+      .sec { font-size: 15px; font-weight: 700; }
+      .bt { font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .body { font-size: 11.2px; fill: #334155; }
+      .small { font-size: 10.2px; fill: #475569; }
+    </style>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+
+  <!-- ================= TOP: ANTI-PATTERN ================= -->
+  <rect x="20" y="16" width="1160" height="178" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="40" y="44" class="f sec" fill="#B91C1C">안티패턴: 브라우저가 API를 부를 때마다 VM 10대에 직접 SSH / kubectl을 호출하면?</text>
+
+  <rect x="40" y="66" width="176" height="106" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="128" y="96" text-anchor="middle" class="f bt">브라우저 / 다중 탭</text>
+  <text x="128" y="118" text-anchor="middle" class="f body">5초마다 새로고침</text>
+  <text x="128" y="138" text-anchor="middle" class="f small" fill="#DC2626">접속자 N명 × 요청 증가</text>
+
+  <line x1="216" y1="119" x2="262" y2="119" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-r)"/>
+
+  <rect x="268" y="66" width="154" height="106" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="345" y="100" text-anchor="middle" class="f bt">API 서버</text>
+  <text x="345" y="122" text-anchor="middle" class="f body">동기 대기 (Blocking)</text>
+  <text x="345" y="142" text-anchor="middle" class="f small">완료까지 응답 보류</text>
+
+  <line x1="422" y1="119" x2="472" y2="119" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-r)"/>
+
+  <rect x="478" y="66" width="276" height="106" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
+  <text x="616" y="94" text-anchor="middle" class="f bt" fill="#B91C1C">10대 VM 매번 SSH 핸드셰이크</text>
+  <text x="616" y="116" text-anchor="middle" class="fm small">top / free / df / ss / net / kubectl</text>
+  <text x="616" y="138" text-anchor="middle" class="f body">요청 1회당 원격 명령 수십 건 동시 실행</text>
+  <text x="616" y="158" text-anchor="middle" class="f small" fill="#DC2626">→ VM 1대 멈추면 전체 요청 지연</text>
+
+  <line x1="754" y1="119" x2="796" y2="119" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-r)"/>
+
+  <rect x="802" y="58" width="356" height="122" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
+  <text x="820" y="84" class="f bt" fill="#B91C1C">발생하는 3가지 병목</text>
+  <text x="820" y="108" class="f body">① 화면 로딩 수 초~수십 초 지연 (실시간 관측 곤란)</text>
+  <text x="820" y="132" class="f body">② VM 1대 재부팅만으로 전체 대시보드 타임아웃</text>
+  <text x="820" y="156" class="f body">③ 탭 여러 개 열면 관측 도구가 VM에 부하 유발</text>
+
+  <!-- ================= BOTTOM: BACKGROUND SNAPSHOT CACHE ================= -->
+  <rect x="20" y="212" width="1160" height="392" rx="12" fill="#F8FAFC" stroke="#0D9488" stroke-width="2"/>
+  <text x="40" y="242" class="f sec" fill="#0F766E">적용 아키텍처: 수집(Write)과 조회(Read)의 분리 — 백그라운드 스냅샷 캐시 + ssh2 상시 풀</text>
+
+  <!-- Left: Frontend -->
+  <rect x="40" y="264" width="228" height="236" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="154" y="290" text-anchor="middle" class="f bt" fill="#1D4ED8">React 19 + Vite (:3000)</text>
+  <text x="154" y="309" text-anchor="middle" class="fm small" fill="#1E40AF">/api → localhost:3001 프록시</text>
+  <line x1="56" y1="322" x2="252" y2="322" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="56" y="344" class="f body">• Overview (4클러스터 2×2)</text>
+  <text x="56" y="366" class="f body">• ClusterDetail (게이지·포트)</text>
+  <text x="56" y="388" class="f body">• Testing (16종 + 커스텀)</text>
+  <text x="56" y="410" class="f body">• Traffic (Hubble SVG 맵)</text>
+  <text x="56" y="432" class="f body">• Scaling (HPA 시계열)</text>
+  <text x="56" y="454" class="f body">• LoadAnalysis (종합 분석)</text>
+  <text x="154" y="484" text-anchor="middle" class="f small" fill="#1D4ED8">usePolling 훅으로 주기 갱신</text>
+
+  <!-- Arrows Frontend <-> Express -->
+  <line x1="268" y1="348" x2="326" y2="348" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <line x1="326" y1="376" x2="268" y2="376" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-g)"/>
+  <text x="297" y="340" text-anchor="middle" class="f" font-size="10" font-weight="700" fill="#1D4ED8">Read</text>
+  <text x="297" y="396" text-anchor="middle" class="f" font-size="10" font-weight="700" fill="#047857">수 ms</text>
+
+  <!-- Center: Express + In-Memory Cache -->
+  <rect x="332" y="264" width="268" height="236" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="466" y="290" text-anchor="middle" class="f bt" fill="#065F46">Express 5 서버 (:3001)</text>
+  <text x="466" y="309" text-anchor="middle" class="f small" fill="#047857">11개 REST API (메모리 즉시 조회)</text>
+
+  <rect x="348" y="324" width="236" height="160" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+  <text x="466" y="348" text-anchor="middle" class="f bt" fill="#047857">In-Memory 스냅샷 캐시</text>
+  <text x="362" y="372" class="f body">• VM 리소스·포트·네트워크 RX/TX</text>
+  <text x="362" y="394" class="f body">• K8s 노드·파드 상태 스냅샷</text>
+  <text x="362" y="416" class="f body">• HPA 최근 30분(360pt) 링버퍼</text>
+  <text x="362" y="438" class="f body">• Hubble 최근 200 플로우 샘플</text>
+  <text x="362" y="464" class="fm small" fill="#059669">GET /api/snapshot · /traffic · /scaling</text>
+
+  <!-- Arrow Collector -> Memory Cache -->
+  <line x1="654" y1="364" x2="604" y2="364" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-g)"/>
+  <text x="629" y="352" text-anchor="middle" class="f" font-size="10" font-weight="700" fill="#047857">Write</text>
+  <text x="629" y="382" text-anchor="middle" class="f" font-size="9.5" fill="#047857">비동기</text>
+
+  <!-- Right Top: Background Collectors -->
+  <rect x="658" y="264" width="502" height="214" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="676" y="288" class="f bt" fill="#0F766E">백그라운드 독립 수집 루프 (collector.ts)</text>
+  <text x="1144" y="288" text-anchor="end" class="fm small" fill="#0F766E">ssh2 상시 커넥션 풀 (10 VM)</text>
+
+  <rect x="676" y="300" width="466" height="30" rx="5" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="688" y="319" class="f body"><tspan font-weight="700" fill="#0F766E">Main (5초)</tspan>: tart list + ssh2(top·free·df·ss·/proc/net/dev) + kubectl</text>
+
+  <rect x="676" y="336" width="466" height="30" rx="5" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="688" y="355" class="f body"><tspan font-weight="700" fill="#0F766E">Scaling (5초)</tspan>: kubectl HPA 레플리카·CPU 수집 → 최근 30분(360pt) 누적</text>
+
+  <rect x="676" y="372" width="466" height="30" rx="5" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="688" y="391" class="f body"><tspan font-weight="700" fill="#0F766E">Traffic (10초)</tspan>: Cilium 파드 1개(items[0]) Hubble 200건 샘플링 &amp; 집계</text>
+
+  <rect x="676" y="408" width="466" height="30" rx="5" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="688" y="427" class="f body"><tspan font-weight="700" fill="#0F766E">Services (30초)</tspan>: 클러스터별 K8s Service · Endpoint 목록 갱신</text>
+
+  <text x="676" y="462" class="f small" fill="#0F766E">* Promise.allSettled 격리 → VM 1대가 꺼져도 errors 기록 후 나머지 9대 데이터 정상 유지</text>
+
+  <!-- Arrow Express -> Jobs -->
+  <path d="M 466 500 V 542 H 652" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arr-a)"/>
+  <text x="558" y="534" text-anchor="middle" class="fm" font-size="10.5" font-weight="700" fill="#B45309">POST /api/tests/run</text>
+
+  <!-- Right Bottom: Load Test Runner -->
+  <rect x="658" y="492" width="502" height="96" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+  <text x="676" y="518" class="f bt" fill="#92400E">능동 부하 테스트 실행기 (jobs.ts · K8s Job 제어)</text>
+  <text x="676" y="544" class="f body">• k6 HTTP 부하 (최대 200 VUs · 가상 사용자) &amp; stress-ng CPU/메모리 스트레스</text>
+  <text x="676" y="568" class="f body">• 파드 로그 자동 파싱(p95·p99·RPS·에러율·CPU 연산량) + CSV 다운로드 + Job 정리</text>
+
+  <!-- Bottom left summary pill -->
+  <rect x="40" y="516" width="380" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="56" y="540" class="f bt" fill="#0F172A">설계 효과 (백그라운드 스냅샷 갱신)</text>
+  <text x="56" y="561" class="f body">• 캐시 미스에도 API 스레드가 VM을 직접 호출하지 않음</text>
+  <text x="56" y="579" class="f body">• 접속자 수와 무관하게 VM 수집 부하 고정 · 수 ms 응답</text>
+</svg>

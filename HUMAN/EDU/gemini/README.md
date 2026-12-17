@@ -18,7 +18,7 @@
 ## PPTX 재빌드 방법
 
 ```bash
-/home/ywlee/.cache/ti-doc-tools/venv/bin/python study/generate_study_pptx.py
+/home/ywlee/.cache/ti-doc-tools/venv/bin/python HUMAN/EDU/gemini/generate_study_pptx.py
 ```
 
 *(필요 도구: `python-pptx`, `Pillow`, `rsvg-convert`, `Noto Sans CJK KR`)*

@@ -1,18 +1,18 @@
 # [Claude 작성] INFRA STUDY 4주차 — Tart 멀티클러스터 K8s
 
-Claude(Anthropic AI)가 저장소 코드와 문서를 읽고 만든 스터디 발표 자료. 같은 `study/` 폴더의 Gemini 결과물과는 별도로 관리함.
+Claude(Anthropic AI)가 저장소 코드와 문서를 읽고 만든 스터디 발표 자료. `../gemini/`의 Gemini 결과물과는 별도로 관리함.
 
 | 파일 | 설명 |
 |---|---|
 | `Claude_INFRA_STUDY_4주차_Tart_K8s.pptx` | 발표 덱 27장 (16:9, Google Slides 호환) |
 | `build_deck.js` | 덱 생성 스크립트 (pptxgenjs). 수정은 이 파일에서 하고 다시 빌드 |
 
-근거 자료: [`docs/infra-study-tart-k8s.md`](../../docs/infra-study-tart-k8s.md)
+근거 자료: [`../infra-study-tart-k8s.md`](../infra-study-tart-k8s.md)
 
 ## 다시 빌드
 
 ```bash
-cd study/claude
+cd HUMAN/EDU/claude
 npm install pptxgenjs     # 최초 1회
 node build_deck.js Claude_INFRA_STUDY_4주차_Tart_K8s.pptx
 ```

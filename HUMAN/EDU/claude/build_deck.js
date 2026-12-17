@@ -4,7 +4,7 @@
 // 실행: npm install pptxgenjs && node build_deck.js [출력파일.pptx]
 // 원칙: 모든 도형은 편집 가능한 기본 도형, 직선(가로·세로) 화살표만, 그라데이션·그림자 없음,
 //       색은 회색조 + 강조색 1개(ACC), 그림은 아래 "그림 N." 캡션, 표는 위 "표 N." 캡션.
-// 근거 자료: ../../docs/infra-study-tart-k8s.md (코드와 대조한 사실만 사용)
+// 근거 자료: ../infra-study-tart-k8s.md (코드와 대조한 사실만 사용)
 
 const pptxgen = require("pptxgenjs");
 const pres = new pptxgen();
